@@ -1,3 +1,15 @@
+# v3.3.3 validation addendum
+
+| Check | Result |
+|---|---|
+| Full pytest suite (Python 3.14, Windows, synthetic fixtures only) | **358 passed, 0 failed** |
+| v3.3.2 tests | 343 passed (unchanged) |
+| New `tests/test_v333_alt0000002_device_filter.py` | 15 passed |
+| New tests run against unmodified v3.3.2 source | 11 of 15 failed (they reproduce ALT0000002, including the exact `Transactions.Device_ID` error on all three attempts); 4 guard unchanged behaviour |
+| Live Kaggle T4 run on the operational DB | **NOT performed** in the build environment; rerun ALT0000002 with the v3.3.3 notebook |
+
+---
+
 # v3.3.2 validation addendum
 
 | Check | Result |

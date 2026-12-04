@@ -816,6 +816,9 @@ RULES:
     the lead asks for all sessions, all Session_IDs, device history or
     historical sessions, retrieve all matching sessions on/before the alert
     without a lower time bound.
+  * Transactions has NO Device_ID column. Never filter Transactions by
+    Device_ID. Scope Transactions by Session_ID or Customer_ID; the trusted
+    layer links sessions and linked accounts to the device.
   * The trusted executor always enforces the alert timestamp as the upper
     cutoff, even when no lower time bound is requested.
 - time_window.column must be the table's actual time column and must be in the
@@ -1115,6 +1118,53 @@ def validate_multi_account_device_filters(
                     "device/session identifiers; use the trusted relationship path."
                 )
     return request
+
+
+def repair_transactions_device_filter(request, *, schemas, case_context, previous_steps):
+    """Replace a Transactions.Device_ID filter with the trusted multi-account scope.
+
+    Transactions has no Device_ID column; the device is reached through
+    Transactions.Session_ID -> Network_Sessions.Device_ID. When the filter value
+    is a VERIFIED device identifier (alert-session resolution or prior verified
+    evidence), the invalid filter is removed and
+    ``enforce_multi_account_transaction_scope`` (which runs next) scopes the
+    query to known Session_ID / Customer_ID values from verified evidence. An
+    unknown Device_ID value is left in place so the validator rejects it, and
+    Transactions is never left unscoped (the scope function raises instead).
+    """
+    normalized = copy.deepcopy(request)
+    notes = []
+    if not isinstance(normalized, dict) or not isinstance(normalized.get("queries"), list):
+        return normalized, notes
+    if "Transactions" not in schemas or "Device_ID" in set(_schema_column_names(schemas, "Transactions")):
+        return normalized, notes
+    known_devices = set(_known_case_values(case_context, previous_steps, "Device_ID"))
+    if not known_devices:
+        return normalized, notes
+    for query in normalized["queries"]:
+        if not isinstance(query, dict) or query.get("table") != "Transactions":
+            continue
+        filters = query.get("filters")
+        if not isinstance(filters, list):
+            continue
+        kept = []
+        removed = []
+        for item in filters:
+            if isinstance(item, dict) and item.get("column") == "Device_ID":
+                value = item.get("value")
+                values = value if isinstance(value, list) else [value]
+                if values and all(str(v) in known_devices for v in values):
+                    removed.append(values)
+                    continue
+            kept.append(item)
+        if removed:
+            query["filters"] = kept
+            notes.append(
+                f"{query.get('name')}: Transactions has no Device_ID column; removed the "
+                f"Device_ID filter {removed} and applied the trusted multi-account scope "
+                "(Session_ID/Customer_ID values from the alert and prior verified evidence)."
+            )
+    return normalized, notes
 
 
 def enforce_multi_account_transaction_scope(
@@ -2198,7 +2248,7 @@ or evidence sources. Do not use ground-truth labels. Do not write code.
 
 Return ONLY one JSON object:
 {{
-  "selected_lead": "One specific lead",
+  "selected_lead": "One specific investigative sentence: what to retrieve, from which table(s), for which case identifiers (never just the action ID)",
   "reason": "Why it may materially change the assessment (<=40 words)",
   "evidence_refs": ["1-5 source record IDs from CITABLE IDS"],
   "tables_to_inspect": ["ExactTableName"],
@@ -2536,6 +2586,20 @@ SCHEMA (table: columns, pk, fk):
         if not isinstance(lead, str) or not lead.strip():
             raise ValueError("FAA Planning did not provide a selected_lead.")
         from app.agents.action_registry import ACTION_REGISTRY, infer_action_id
+        lead_text = lead.strip()
+        if (
+            lead_text.lower() in ACTION_REGISTRY
+            or re.fullmatch(r"[A-Za-z0-9_.:-]+", lead_text)
+        ):
+            # Observed (ALT0000002, v3.3.2): selected_lead="cross_account_device".
+            # Retrieval then had no instruction and filtered every table by the
+            # known Device_ID, including Transactions, which has no such column.
+            raise ValueError(
+                "FAA Planning selected_lead must be a specific investigative sentence "
+                "stating what to retrieve, from which table(s) and "
+                f"for which case identifiers. {lead_text!r} is not a lead; put the action "
+                "ID only in canonical_action_id."
+            )
         canonical_action_id = plan.get("canonical_action_id") or infer_action_id(
             lead, plan.get("tables_to_inspect")
         )
@@ -2768,6 +2832,11 @@ Begin your answer with {{"queries": [ and output nothing after the final closing
             value, beneficiary_scope_notes = _normalise_beneficiary_record_time_scope(value)
             normalization_notes.extend(beneficiary_scope_notes)
             if alert_family == "multi_account_device":
+                value, device_filter_notes = repair_transactions_device_filter(
+                    value, schemas=schemas, case_context=case_context,
+                    previous_steps=previous_steps,
+                )
+                normalization_notes.extend(device_filter_notes)
                 validate_multi_account_device_filters(
                     value, case_context=case_context, previous_steps=previous_steps
                 )

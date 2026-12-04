@@ -1,3 +1,66 @@
+# CyFinX v3.3.3 Patch Notes — ALT0000002 action-ID lead and Transactions.Device_ID filter
+
+## Failure addressed
+
+Kaggle v3.3.2 run `6bfdb3c06fa3` (ALT0000002, `rapid_multi_account_device_use`) stopped for human review at Information Gathering.
+
+- `status=repair_budget_exhausted`
+- Error: `Filter column was not selected during Planning: Transactions.Device_ID`
+- The run printed `PLANNING LEAD: cross_account_device`.
+
+## Root cause
+
+1. **Qwen wrote the action ID as the lead.**
+   - Planning returned `selected_lead = "cross_account_device"`, with Customer_Device, Network_Sessions and Transactions selected.
+   - `_validate_plan` accepted any non-empty string, so DeepSeek received no real investigative instruction.
+   - DeepSeek filtered every selected table by the known Device_ID.
+2. **Transactions has no Device_ID column.**
+   - The device is reached through `Transactions.Session_ID → Network_Sessions.Device_ID`.
+   - The validator's message ("not selected during Planning") read as a permissions problem and did not say the column doesn't exist. DeepSeek therefore repeated the same request on both repairs.
+   - The retrieval contract's multi-account guidance never said that Transactions has no Device_ID.
+
+The failure was reproduced exactly on the synthetic shared-device fixture: the same lead and the same error on all three attempts.
+
+## Changes
+
+- **Planning validation** (`_validate_plan`)
+  - A lead that is only an identifier or an action ID is rejected. Examples: `cross_account_device`, `Transactions.Device_ID`, `S00142467`.
+  - The rejection goes back to Qwen as a normal Planning repair.
+  - Short real leads ("Inspect transaction velocity.") are still accepted.
+  - The Planning contract now describes `selected_lead` as a sentence naming what to retrieve, from which tables and for which identifiers.
+- **Validator message** (`check_selected_column`)
+  - When a column doesn't exist in the table at all, the message now adds that fact, names the tables where the column does exist, and lists the table's own allowed columns.
+  - The original prefix is kept. Messages for real but unplanned columns are unchanged.
+- **Retrieval contract:** the multi-account/device section now states that Transactions has no Device_ID and must be scoped by Session_ID or Customer_ID.
+- **`repair_transactions_device_filter`** (new; multi-account/device alerts only)
+  - Applies when a Transactions filter on Device_ID uses a **verified** device ID, from the alert-session resolution or prior verified evidence.
+  - The invalid filter is removed. The existing `enforce_multi_account_transaction_scope` then scopes the query to known Session_ID or Customer_ID values from verified evidence.
+  - An unverified Device_ID value is left for the validator to reject.
+  - Transactions is never left unscoped: the scope function raises instead.
+  - A normalisation note is recorded.
+- **Tests:** `tests/test_v333_alt0000002_device_filter.py` has 15 tests.
+  - 11 fail on v3.3.2. One reproduces the full Kaggle sequence and checks the new recovery path.
+  - The other 4 guard behaviour that must not change: unverified device IDs, tables that do have Device_ID, short real leads and unplanned real columns.
+
+## Note on step-1 scope
+
+At step 1 the only verified session is the alerted one (from the bootstrap), so the repaired Transactions query covers that session.
+
+The sessions and linked accounts found in step 1 are verified evidence for step 2. There, the existing scope rule uses all of them, so the linked accounts' transactions can be retrieved in a follow-up step. No unverified identifiers are used.
+
+## Unchanged
+
+- Model assignments and the two-GPU design.
+- Two bounded repairs and the strict envelope validator.
+- Read-only parameterised SQL.
+- The schema registry and trusted-relationship policy.
+- Temporal validation.
+- The evidence ledger and trace hash chains.
+- RGA, Detective and human-review safeguards.
+- The ML planner is **not** part of this release.
+
+---
+
 # CyFinX v3.3.2 Patch Notes — ALT0000003 parser and temporal-validation fixes
 
 ## Failure addressed

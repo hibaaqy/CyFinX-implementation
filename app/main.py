@@ -44,7 +44,7 @@ def run_investigation(
     if enable_vision:
         raise ValueError(
             "Qwen3-14B-AWQ is text-only. Vision/chart analysis is not enabled "
-            "in the v3.3.2 staged release."
+            "in the v3.3.3 staged release."
         )
 
     from app.database.connection import OPERATIONAL_DB_PATH
@@ -63,7 +63,7 @@ def run_investigation(
         enabled = os.getenv("CYFINX_CODE_MODEL_ENABLED", "1").strip().lower()
         if enabled not in {"1", "true", "yes", "on"}:
             raise RuntimeError(
-                "The dedicated retrieval/code model is required in v3.3.2. "
+                "The dedicated retrieval/code model is required in v3.3.3. "
                 "Set CYFINX_CODE_MODEL_ENABLED=1 or pass code_model_client. "
                 "The FAA Qwen model is not used as a retrieval-model fallback."
             )
@@ -83,7 +83,7 @@ def run_investigation(
 
     report_generator = None if faa_only else ReportGenerator(model_client)
     detective_agent = None if faa_only else DetectiveAgent(model_client)
-    # The current v3.3.2 Kaggle release is text-only; the optional Vision hook is disabled.
+    # The current v3.3.3 Kaggle release is text-only; the optional Vision hook is disabled.
     function_calling_tool = None
 
     # Capture per-investigation model telemetry. The model is loaded once and

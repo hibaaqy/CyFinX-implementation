@@ -217,3 +217,17 @@ reports/
 *.model
 huggingface_cache/
 .transformers_cache/
+# RC2 runtime outputs
+CyFinX_RC2_Manual/
+cyfinx_faa_v42_rc2/
+cyfinx_faa_demo/
+cyfinx_live_demo/
+demo_output/
+**/checkpoints/
+**/analyst_reviews.jsonl
+*.db
+*.sqlite
+*.sqlite3
+*.safetensors
+.env
+.env.*

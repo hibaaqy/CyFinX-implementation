@@ -1,0 +1,85 @@
+name: CyFinX FAA RC2 CI and delivery
+on:
+  push:
+    paths:
+      - 'app/**'
+      - 'live_app/**'
+      - 'notebooks/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'prompts/**'
+      - 'requirements*.txt'
+      - 'FAA_RELEASE.txt'
+      - 'VERSION.txt'
+      - '.gitattributes'
+      - '.github/workflows/faa-ci.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'live_app/**'
+      - 'notebooks/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'prompts/**'
+      - 'requirements*.txt'
+      - 'FAA_RELEASE.txt'
+      - 'VERSION.txt'
+      - '.gitattributes'
+      - '.github/workflows/faa-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install CPU test dependencies
+        run: python -m pip install SQLAlchemy==2.0.50 pandas==2.2.3 matplotlib Pillow pytest==9.0.2
+      - name: Compile and check release files
+        run: |
+          python -m compileall -q app live_app scripts
+          test -f live_app/app/web/index.html
+          test -f notebooks/CyFinX_FAA_v42_RC2_Packaged.ipynb
+          echo "9c2318c1d855d292db243cd42f56a6b81997dfbc983caeff346a6ce48ba5073a  app/agents/faa_v42_rc2.py" | sha256sum -c -
+      - name: Run evidence and output regression tests
+        run: |
+          python -m pytest -q --junitxml=faa-test-results.xml \
+            tests/test_evidence_boundary.py \
+            tests/test_evidence_references.py \
+            tests/test_model_output.py
+      - name: Check active RC2 import and direction mapping
+        run: |
+          python - <<'PY'
+          from app.agents.faa_v42_rc2 import run_faa_v42
+          from app.utils.rc2_progress import get_final_decision
+          assert get_final_decision({'status':'completed','evidence_direction':'fraud_supporting'}) == 'fraudulent'
+          assert get_final_decision({'status':'completed_with_human_review','evidence_direction':'legitimate_supporting'}) == 'legitimate'
+          assert get_final_decision({'status':'technical_failure','evidence_direction':'fraud_supporting'}) == 'inconclusive'
+          PY
+      - name: Test frontend bridge with synthetic fixture
+        run: |
+          set -o pipefail
+          python live_app/tests/test_live_app.py | tee bridge-test-results.txt
+      - name: Publish test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: faa-test-results
+          path: |
+            faa-test-results.xml
+            bridge-test-results.txt
+          if-no-files-found: warn
+      - name: Package tested source
+        working-directory: .
+        run: git archive --format=zip --prefix=CyFinX_v4.2_RC2/ --output=CyFinX_v4.2_rc2-${GITHUB_SHA}.zip HEAD -- app live_app notebooks scripts tests prompts requirements.txt requirements-vllm.txt VERSION.txt FAA_RELEASE.txt README.md .gitattributes .gitignore
+      - name: Deliver source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: faa-rc2-source
+          path: CyFinX_v4.2_rc2-*.zip
+          if-no-files-found: error

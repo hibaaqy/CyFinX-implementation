@@ -1,0 +1,11 @@
+# Run this after Sections 1 through 10 of the clean FAA notebook.
+# Attach kaggle_bridge.py as a private Kaggle input first.
+from pathlib import Path
+import sys
+
+bridges = list(Path('/kaggle/input').rglob('kaggle_bridge.py'))
+if not bridges:
+    raise FileNotFoundError('Attach the private dataset containing kaggle_bridge.py')
+sys.path.insert(0, str(bridges[0].parent))
+from kaggle_bridge import launch_demo
+launch_demo(globals(), public=True)

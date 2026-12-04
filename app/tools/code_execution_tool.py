@@ -869,10 +869,26 @@ def validate_retrieval_request(
         if not isinstance(column, str) or not column:
             raise ValueError(f"{purpose} must be a non-empty column name.")
         if column not in permitted_columns.get(table, set()):
-            raise ValueError(
+            message = (
                 f"{purpose} column was not selected during Planning: "
                 f"{table}.{column}"
             )
+            live = _current_schema_allowlist()
+            if column not in live.get(table, set()):
+                # The column does not exist in this table at all. Say so, and
+                # name where it does exist, so a repair moves the field instead
+                # of repeating it (observed: Transactions.Device_ID, ALT0000002).
+                holders = sorted(
+                    name for name, names in live.items()
+                    if column in names and name != table
+                )
+                message += (
+                    f". {table} has no column {column}"
+                    + (f"; {column} exists in {holders}" if holders else "")
+                    + f". Filter {table} only by its own allowed columns: "
+                    + f"{sorted(permitted_columns.get(table, set()))}."
+                )
+            raise ValueError(message)
         schema_validate_column(table, column)
         return column
 
