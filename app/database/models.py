@@ -1,421 +1,216 @@
+"""SQLAlchemy schema for the 13 operational CyFinX tables.
 
-from typing import Optional
+Ground_Truth is deliberately excluded. It belongs to evaluation and must never
+be exposed to the investigation agents.
+"""
 
 from sqlalchemy import (
-    String,
-    Text,
-    Date,
+    Boolean,
+    Column,
     DateTime,
-    Integer,
     Float,
-    Numeric,
     ForeignKey,
-    CheckConstraint,
-    Index,
+    Integer,
+    Numeric,
+    String,
 )
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import declarative_base
+
+Base = declarative_base()
 
 
-class Base(DeclarativeBase):
-    pass
-
-
-# 1. AGENT RETAILERS
-class AgentRetailers(Base):
-    __tablename__ = "Agent_Retailers"
-
-    Agent_ID: Mapped[str] = mapped_column(String(100), primary_key=True)
-    Agent_name: Mapped[Optional[str]] = mapped_column(String(255))
-    Agent_location: Mapped[Optional[str]] = mapped_column(String(255))
-    City: Mapped[Optional[str]] = mapped_column(String(100))
-    Agent_reg_date: Mapped[Optional[object]] = mapped_column(DateTime)
-    Agent_status: Mapped[Optional[str]] = mapped_column(String(50))
-    Agent_type: Mapped[Optional[str]] = mapped_column(String(100))
-
-
-# 2. CUSTOMERS
 class Customers(Base):
     __tablename__ = "customers"
 
-    Customer_ID: Mapped[str] = mapped_column(String(100), primary_key=True)
-    Reg_Date: Mapped[Optional[object]] = mapped_column(DateTime)
-    Acc_Status: Mapped[Optional[str]] = mapped_column(String(50))
-    City: Mapped[Optional[str]] = mapped_column(String(100))
-    Customer_segment: Mapped[Optional[str]] = mapped_column(String(100))
+    Customer_ID = Column(String(100), primary_key=True)
+    Reg_Date = Column(DateTime, nullable=False)
+    Acc_Status = Column(String(50), nullable=False)
+    City = Column(String(100), nullable=False)
+    Customer_segment = Column(String(100), nullable=False)
 
 
-# 3. DEVICES
+class AgentRetailers(Base):
+    __tablename__ = "Agent_Retailers"
+
+    Agent_ID = Column(String(100), primary_key=True)
+    Agent_name = Column(String(255), nullable=False)
+    Agent_location = Column(String(255), nullable=False)
+    City = Column(String(100), nullable=False)
+    Agent_reg_date = Column(DateTime, nullable=False)
+    Agent_status = Column(String(50), nullable=False)
+    Agent_type = Column(String(50), nullable=False)
+
+
 class Devices(Base):
     __tablename__ = "Devices"
 
-    Device_ID: Mapped[str] = mapped_column(String(100), primary_key=True)
-    Device_type: Mapped[Optional[str]] = mapped_column(String(100))
-    Device_OS: Mapped[Optional[str]] = mapped_column(String(100))
-    Device_model: Mapped[Optional[str]] = mapped_column(String(150))
-    Device_first_seen: Mapped[Optional[object]] = mapped_column(DateTime)
-    Device_last_seen: Mapped[Optional[object]] = mapped_column(DateTime)
-    Device_status: Mapped[Optional[str]] = mapped_column(String(50))
+    Device_ID = Column(String(100), primary_key=True)
+    Device_type = Column(String(50), nullable=False)
+    Device_OS = Column(String(50), nullable=False)
+    Device_model = Column(String(150), nullable=False)
+    Device_first_seen = Column(DateTime, nullable=False)
+    Device_last_seen = Column(DateTime, nullable=False)
+    Device_status = Column(String(50), nullable=False)
 
 
-# 4. NETWORK SESSIONS
-class NetworkSessions(Base):
-    __tablename__ = "Network_Sessions"
-
-    Session_ID: Mapped[str] = mapped_column(String(100), primary_key=True)
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Device_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("Devices.Device_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Session_start: Mapped[Optional[object]] = mapped_column(DateTime)
-    Session_end: Mapped[Optional[object]] = mapped_column(DateTime)
-    IP_address: Mapped[Optional[str]] = mapped_column(String(100))
-    Latitude: Mapped[Optional[float]] = mapped_column(Float)
-    Longitude: Mapped[Optional[float]] = mapped_column(Float)
-    City: Mapped[Optional[str]] = mapped_column(String(100))
-    Network_type: Mapped[Optional[str]] = mapped_column(String(100))
-    ISP: Mapped[Optional[str]] = mapped_column(String(150))
-
-    __table_args__ = (
-        Index("ix_sessions_customer_start", "Customer_ID", "Session_start"),
-    )
-
-
-# 5. AUTHENTICATION LOGS
-class AuthenticationLogs(Base):
-    __tablename__ = "Authentication_Logs"
-
-    Auth_event_ID: Mapped[str] = mapped_column(
-        String(100), primary_key=True
-    )
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Device_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("Devices.Device_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Session_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("Network_Sessions.Session_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Event_timestamp: Mapped[Optional[object]] = mapped_column(DateTime)
-    Event_type: Mapped[Optional[str]] = mapped_column(String(100))
-    Auth_method: Mapped[Optional[str]] = mapped_column(String(100))
-    Result: Mapped[Optional[str]] = mapped_column(String(50))
-    Failure_reason: Mapped[Optional[str]] = mapped_column(String(255))
-    Attempt_count: Mapped[Optional[int]] = mapped_column(Integer)
-
-    __table_args__ = (
-        Index(
-            "ix_auth_customer_timestamp",
-            "Customer_ID",
-            "Event_timestamp"
-        ),
-    )
-
-
-# 6. BENEFICIARIES
-class Beneficiaries(Base):
-    __tablename__ = "Beneficiaries"
-
-    Beneficiary_ID: Mapped[str] = mapped_column(
-        String(100), primary_key=True
-    )
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Beneficiary_customer_ID: Mapped[Optional[str]] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=True,
-        index=True
-    )
-
-    Beneficiary_account: Mapped[Optional[str]] = mapped_column(String(150))
-    Beneficiary_type: Mapped[Optional[str]] = mapped_column(String(100))
-    Beneficiary_added_time: Mapped[Optional[object]] = mapped_column(DateTime)
-    Beneficiary_status: Mapped[Optional[str]] = mapped_column(String(50))
-
-
-# 7. TRANSACTIONS
-class Transactions(Base):
-    __tablename__ = "Transactions"
-
-    Transaction_ID: Mapped[str] = mapped_column(
-        String(100), primary_key=True
-    )
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Session_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("Network_Sessions.Session_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Beneficiary_ID: Mapped[Optional[str]] = mapped_column(
-        String(100),
-        ForeignKey("Beneficiaries.Beneficiary_ID"),
-        nullable=True,
-        index=True
-    )
-
-    Agent_ID: Mapped[Optional[str]] = mapped_column(
-        String(100),
-        ForeignKey("Agent_Retailers.Agent_ID"),
-        nullable=True,
-        index=True
-    )
-
-    # Receiver_ID is deliberately not a foreign key.
-    # Some receiver identifiers are outside the available customer records.
-    Receiver_ID: Mapped[Optional[str]] = mapped_column(String(100))
-
-    Timestamp: Mapped[Optional[object]] = mapped_column(DateTime)
-    Transaction_Type: Mapped[Optional[str]] = mapped_column(String(100))
-    Amount: Mapped[Optional[object]] = mapped_column(Numeric(18, 2))
-    Currency: Mapped[Optional[str]] = mapped_column(String(20))
-    Channel: Mapped[Optional[str]] = mapped_column(String(100))
-    Transaction_status: Mapped[Optional[str]] = mapped_column(String(50))
-    Sender_balance_before: Mapped[Optional[object]] = mapped_column(
-        Numeric(18, 2)
-    )
-    Sender_balance_after: Mapped[Optional[object]] = mapped_column(
-        Numeric(18, 2)
-    )
-
-    __table_args__ = (
-        Index(
-            "ix_transactions_customer_timestamp",
-            "Customer_ID",
-            "Timestamp"
-        ),
-    )
-
-
-# 8. BIOMETRIC LOGS
-class BiometricLogs(Base):
-    __tablename__ = "Biometric_Logs"
-
-    Biometric_event_ID: Mapped[str] = mapped_column(
-        String(100), primary_key=True
-    )
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Transaction_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("Transactions.Transaction_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Agent_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("Agent_Retailers.Agent_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Event_Timestamp: Mapped[Optional[object]] = mapped_column(DateTime)
-    Biometric_type: Mapped[Optional[str]] = mapped_column(String(100))
-    Biometric_required: Mapped[Optional[str]] = mapped_column(String(30))
-    Attempt_count: Mapped[Optional[int]] = mapped_column(Integer)
-    Failed_attempts: Mapped[Optional[int]] = mapped_column(Integer)
-    Result: Mapped[Optional[str]] = mapped_column(String(50))
-
-
-# 9. FRAUD ALERTS
-class FraudAlerts(Base):
-    __tablename__ = "Fraud_Alerts"
-
-    Alert_ID: Mapped[str] = mapped_column(String(100), primary_key=True)
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Transaction_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("Transactions.Transaction_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Alert_timestamp: Mapped[Optional[object]] = mapped_column(DateTime)
-    Alert_type: Mapped[Optional[str]] = mapped_column(String(100))
-    Criticality_score: Mapped[Optional[object]] = mapped_column(
-        Numeric(8, 4)
-    )
-    Criticality_level: Mapped[Optional[str]] = mapped_column(String(50))
-    Alert_source: Mapped[Optional[str]] = mapped_column(String(100))
-    Alert_status: Mapped[Optional[str]] = mapped_column(String(50))
-
-
-# 10. COMPLAINTS
-class Complaints(Base):
-    __tablename__ = "Complaints"
-
-    Complaint_ID: Mapped[str] = mapped_column(
-        String(100), primary_key=True
-    )
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Transaction_ID: Mapped[Optional[str]] = mapped_column(
-        String(100),
-        ForeignKey("Transactions.Transaction_ID"),
-        nullable=True,
-        index=True
-    )
-
-    Complaint_timestamp: Mapped[Optional[object]] = mapped_column(DateTime)
-    Complaint_Type: Mapped[Optional[str]] = mapped_column(String(100))
-    Complaint_channel: Mapped[Optional[str]] = mapped_column(String(100))
-    Complaint_description: Mapped[Optional[str]] = mapped_column(Text)
-    Complaint_status: Mapped[Optional[str]] = mapped_column(String(50))
-
-
-# 11. CASES
-class Cases(Base):
-    __tablename__ = "Cases"
-
-    Case_ID: Mapped[str] = mapped_column(String(100), primary_key=True)
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Alert_ID: Mapped[Optional[str]] = mapped_column(
-        String(100),
-        ForeignKey("Fraud_Alerts.Alert_ID"),
-        nullable=True
-    )
-
-    Complaint_ID: Mapped[Optional[str]] = mapped_column(
-        String(100),
-        ForeignKey("Complaints.Complaint_ID"),
-        nullable=True
-    )
-
-    Case_created_timestamp: Mapped[Optional[object]] = mapped_column(
-        DateTime
-    )
-
-    Case_source: Mapped[Optional[str]] = mapped_column(String(50))
-    Case_status: Mapped[Optional[str]] = mapped_column(String(50))
-    Case_priority: Mapped[Optional[str]] = mapped_column(String(50))
-
-    __table_args__ = (
-        CheckConstraint(
-            """
-            (Alert_ID IS NOT NULL AND Complaint_ID IS NULL)
-            OR
-            (Alert_ID IS NULL AND Complaint_ID IS NOT NULL)
-            """,
-            name="ck_cases_exactly_one_source"
-        ),
-    )
-
-
-# 12. CUSTOMER DEVICE
 class CustomerDevice(Base):
     __tablename__ = "Customer_Device"
 
-    Customer_Device_ID: Mapped[str] = mapped_column(
-        String(100), primary_key=True
-    )
-
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
-
-    Device_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("Devices.Device_ID"),
-        nullable=False,
-        index=True
-    )
-
-    First_seen: Mapped[Optional[object]] = mapped_column(DateTime)
-    Last_seen: Mapped[Optional[object]] = mapped_column(DateTime)
-    Link_status: Mapped[Optional[str]] = mapped_column(String(50))
+    Customer_Device_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Device_ID = Column(String(100), ForeignKey("Devices.Device_ID"), nullable=False)
+    First_seen = Column(DateTime, nullable=False)
+    Last_seen = Column(DateTime, nullable=False)
+    Link_status = Column(String(50), nullable=False)
 
 
-# 13. KYC RECORDS
+class NetworkSessions(Base):
+    __tablename__ = "Network_Sessions"
+
+    Session_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Device_ID = Column(String(100), ForeignKey("Devices.Device_ID"), nullable=False)
+    Session_start = Column(DateTime, nullable=False)
+    Session_end = Column(DateTime, nullable=False)
+    IP_address = Column(String(100), nullable=False)
+    Latitude = Column(Float, nullable=True)
+    Longitude = Column(Float, nullable=True)
+    City = Column(String(100), nullable=False)
+    Network_type = Column(String(50), nullable=False)
+    ISP = Column(String(100), nullable=True)
+
+
+class Beneficiaries(Base):
+    __tablename__ = "Beneficiaries"
+
+    Beneficiary_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Beneficiary_customer_ID = Column(String(100), nullable=True)
+    Beneficiary_account = Column(String(100), nullable=False)
+    Beneficiary_type = Column(String(50), nullable=False)
+    Beneficiary_added_time = Column(DateTime, nullable=False)
+    Beneficiary_status = Column(String(50), nullable=False)
+
+
+class Transactions(Base):
+    __tablename__ = "Transactions"
+
+    Transaction_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Session_ID = Column(String(100), ForeignKey("Network_Sessions.Session_ID"), nullable=False)
+    Beneficiary_ID = Column(String(100), ForeignKey("Beneficiaries.Beneficiary_ID"), nullable=True)
+    Agent_ID = Column(String(100), ForeignKey("Agent_Retailers.Agent_ID"), nullable=True)
+    Receiver_ID = Column(String(100), nullable=True)
+    Timestamp = Column(DateTime, nullable=False)
+    Transaction_Type = Column(String(50), nullable=False)
+    Amount = Column(Numeric(18, 2), nullable=False)
+    Currency = Column(String(10), nullable=False)
+    Channel = Column(String(50), nullable=False)
+    Transaction_status = Column(String(50), nullable=False)
+    Sender_balance_before = Column(Numeric(18, 2), nullable=False)
+    Sender_balance_after = Column(Numeric(18, 2), nullable=False)
+
+
+class AuthenticationLogs(Base):
+    __tablename__ = "Authentication_Logs"
+
+    Auth_event_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Device_ID = Column(String(100), ForeignKey("Devices.Device_ID"), nullable=False)
+    Session_ID = Column(String(100), ForeignKey("Network_Sessions.Session_ID"), nullable=False)
+    Event_timestamp = Column(DateTime, nullable=False)
+    Event_type = Column(String(100), nullable=False)
+    Auth_method = Column(String(50), nullable=False)
+    Result = Column(String(50), nullable=False)
+    Failure_reason = Column(String(150), nullable=True)
+    Attempt_count = Column(Integer, nullable=False)
+
+
+class BiometricLogs(Base):
+    __tablename__ = "Biometric_Logs"
+
+    Biometric_event_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Transaction_ID = Column(String(100), ForeignKey("Transactions.Transaction_ID"), nullable=False)
+    Agent_ID = Column(String(100), ForeignKey("Agent_Retailers.Agent_ID"), nullable=True)
+    Event_Timestamp = Column(DateTime, nullable=False)
+    Biometric_type = Column(String(50), nullable=False)
+    Biometric_required = Column(String(20), nullable=True)
+    Attempt_count = Column(Integer, nullable=False)
+    Failed_attempts = Column(Integer, nullable=False)
+    Result = Column(String(50), nullable=False)
+
+
+class Complaints(Base):
+    __tablename__ = "Complaints"
+
+    Complaint_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Transaction_ID = Column(String(100), ForeignKey("Transactions.Transaction_ID"), nullable=True)
+    Complaint_timestamp = Column(DateTime, nullable=False)
+    Complaint_Type = Column(String(100), nullable=False)
+    Complaint_channel = Column(String(100), nullable=False)
+    Complaint_description = Column(String(1000), nullable=False)
+    Complaint_status = Column(String(50), nullable=False)
+
+
+class FraudAlerts(Base):
+    __tablename__ = "Fraud_Alerts"
+
+    Alert_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Transaction_ID = Column(String(100), ForeignKey("Transactions.Transaction_ID"), nullable=False)
+    Alert_timestamp = Column(DateTime, nullable=False)
+    Alert_type = Column(String(100), nullable=False)
+    Criticality_score = Column(Numeric(8, 4), nullable=False)
+    Criticality_level = Column(String(50), nullable=False)
+    Alert_source = Column(String(100), nullable=False)
+    Alert_status = Column(String(50), nullable=False)
+
+
+class Cases(Base):
+    __tablename__ = "Cases"
+
+    Case_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Alert_ID = Column(String(100), ForeignKey("Fraud_Alerts.Alert_ID"), nullable=True)
+    Complaint_ID = Column(String(100), ForeignKey("Complaints.Complaint_ID"), nullable=True)
+    Case_created_timestamp = Column(DateTime, nullable=False)
+    Case_source = Column(String(50), nullable=False)
+    Case_status = Column(String(50), nullable=False)
+    Case_priority = Column(String(50), nullable=False)
+
+
 class KYCRecords(Base):
     __tablename__ = "KYC_records"
 
-    KYC_ID: Mapped[str] = mapped_column(String(100), primary_key=True)
+    KYC_ID = Column(String(100), primary_key=True)
+    Customer_ID = Column(String(100), ForeignKey("customers.Customer_ID"), nullable=False)
+    Full_name = Column(String(255), nullable=False)
+    CNIC = Column(String(30), nullable=False)
+    DOB = Column(DateTime, nullable=False)
+    Guardian_Name = Column(String(255), nullable=False)
+    Reg_Mobile = Column(String(30), nullable=False)
+    Reg_Address = Column(String(500), nullable=False)
+    City = Column(String(100), nullable=False)
+    KYC_Reg_Date = Column(DateTime, nullable=False)
+    KYC_status = Column(String(50), nullable=False)
+    KYC_last_updated_date = Column(DateTime, nullable=False)
 
-    Customer_ID: Mapped[str] = mapped_column(
-        String(100),
-        ForeignKey("customers.Customer_ID"),
-        nullable=False,
-        index=True
-    )
 
-    Full_name: Mapped[Optional[str]] = mapped_column(String(255))
-    CNIC: Mapped[Optional[str]] = mapped_column(String(50))
-    DOB: Mapped[Optional[object]] = mapped_column(Date)
-    Guardian_Name: Mapped[Optional[str]] = mapped_column(String(255))
-    Reg_Mobile: Mapped[Optional[str]] = mapped_column(String(50))
-    Reg_Address: Mapped[Optional[str]] = mapped_column(Text)
-    City: Mapped[Optional[str]] = mapped_column(String(100))
-    KYC_Reg_Date: Mapped[Optional[object]] = mapped_column(DateTime)
-    KYC_status: Mapped[Optional[str]] = mapped_column(String(50))
-    KYC_last_updated_date: Mapped[Optional[object]] = mapped_column(
-        DateTime
-    )
+__all__ = [
+    "Base",
+    "Customers",
+    "AgentRetailers",
+    "Devices",
+    "CustomerDevice",
+    "NetworkSessions",
+    "Beneficiaries",
+    "Transactions",
+    "AuthenticationLogs",
+    "BiometricLogs",
+    "Complaints",
+    "FraudAlerts",
+    "Cases",
+    "KYCRecords",
+]

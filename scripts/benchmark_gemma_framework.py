@@ -25,6 +25,7 @@ def run_benchmark(
     evaluate_evidence=False,
     output_dir=None,
     resume=True,
+    code_model_client=None,
 ):
     """Run one full FAA investigation per alert, reusing one Gemma instance."""
     alert_ids = [str(value).strip() for value in alert_ids if str(value).strip()]
@@ -36,6 +37,9 @@ def run_benchmark(
     if gemma_client is None:
         from app.llm.gemma_client import GemmaClient
         gemma_client = GemmaClient.load()
+    if code_model_client is None:
+        from app.llm.code_model_client import CodeModelClient
+        code_model_client = CodeModelClient.load()
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     if output_dir is None:
@@ -80,6 +84,7 @@ def run_benchmark(
                 alert_id=alert_id,
                 max_steps=max_steps,
                 gemma_client=gemma_client,
+                code_model_client=code_model_client,
                 evaluate_evidence=evaluate_evidence,
             )
             case_elapsed = perf_counter() - case_started

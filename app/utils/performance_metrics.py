@@ -1,11 +1,11 @@
-"""Small, dependency-light helpers for summarising Gemma inference telemetry."""
+"""Small, dependency-light helpers for summarising model inference telemetry."""
 
 from collections import defaultdict
 from statistics import mean, median
 
 
 def summarize_model_calls(calls):
-    """Aggregate per-call Gemma telemetry without retaining prompt contents."""
+    """Aggregate per-call model telemetry without retaining prompt contents."""
     calls = list(calls or [])
     successful = [call for call in calls if call.get("status") == "success"]
     latencies = [float(call.get("latency_seconds") or 0) for call in successful]

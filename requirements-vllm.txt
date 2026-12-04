@@ -1,0 +1,2 @@
+# Pinned to the CUDA 13.0 / PyTorch 2.14.0 stack used by this Kaggle runbook.
+vllm==0.34.0

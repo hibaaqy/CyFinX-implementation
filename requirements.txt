@@ -2,14 +2,14 @@
 SQLAlchemy>=2.0,<3.0
 pandas>=2.2,<4.0
 matplotlib>=3.8,<4.0
-
-# Gemma 4 inference (use a CUDA-enabled PyTorch build on Colab)
-torch>=2.7
-torchvision>=0.22
 Pillow>=10
+
+# Qwen3.5-4B inference (install a CUDA-enabled PyTorch build separately)
+torch>=2.7
 transformers>=5.0
 accelerate>=1.0
 huggingface_hub>=0.30
+bitsandbytes>=0.46.1
 
 # Tests
 pytest>=8.0
