@@ -1,0 +1,5287 @@
+{
+  "reference_policy": [
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 46,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000001"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000014"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 10,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000017"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000022"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000040"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 2,
+      "redundant_executions": 0,
+      "case_id": "CASE0000043"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000056"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000059"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000061"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 18,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000066"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 35,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000073"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000082"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000086"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000088"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000092"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000105"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 32,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000109"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 52,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000130"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000134"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 14,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000139"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 4,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000148"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000149"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000159"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000173"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 8,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000186"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000191"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 5,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000195"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000201"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000204"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000205"
+    }
+  ],
+  "logistic_regression": [
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 46,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000001"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000014"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 10,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000017"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000022"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000040"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 12,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000043"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000056"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000059"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000061"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 18,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000066"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 23,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000073"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000082"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000086"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000088"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000092"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000105"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 32,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000109"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 52,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000130"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000134"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000139"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 4,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000148"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000149"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000159"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000173"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 8,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000186"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000191"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 5,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000195"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000201"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000204"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000205"
+    }
+  ],
+  "random_forest": [
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 46,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000001"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000014"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 10,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000017"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000022"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000040"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 12,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000043"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 14,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000056"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000059"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000061"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 18,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000066"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 23,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000073"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000082"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000086"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000088"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 18,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000092"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000105"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 32,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000109"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 35,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000130"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000134"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 14,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000139"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 4,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000148"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000149"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000159"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000173"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 8,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000186"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000191"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 5,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000195"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000201"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000204"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000205"
+    }
+  ],
+  "xgboost": [
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 46,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000001"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000014"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 10,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000017"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000022"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000040"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000043"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000056"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000059"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000061"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 18,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000066"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 23,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000073"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000082"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000086"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000088"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000092"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000105"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 32,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000109"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 35,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000130"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000134"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000139"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 4,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000148"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000149"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000159"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000173"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 8,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000186"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000191"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 5,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000195"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000201"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000204"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000205"
+    }
+  ],
+  "lightgbm": [
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 46,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000001"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000014"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 10,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000017"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000022"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000040"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 12,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000043"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000056"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000059"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000061"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 18,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000066"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 23,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000073"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000082"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000086"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000088"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_NETWORK_SESSIONS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000092"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000105"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 32,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000109"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 35,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000130"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000134"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 8,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 14,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000139"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 4,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000148"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000149"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000159"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000173"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 8,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000186"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000191"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 4,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 5,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000195"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000201"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 9,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000204"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000205"
+    }
+  ],
+  "intake_x_step_lookup": [
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 46,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000001"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000014"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 10,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000017"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000022"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000040"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 12,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000043"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000056"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000059"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000061"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 18,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000066"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 23,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000073"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000082"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000086"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000088"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 18,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000092"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000105"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 32,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000109"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 35,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000130"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000134"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_CUSTOMER_PROFILE",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 14,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000139"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000148"
+    },
+    {
+      "path": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000149"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000159"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_FRAUD_ALERTS",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 7,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000173"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 8,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000186"
+    },
+    {
+      "path": [
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 5,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000191"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 10,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000195"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 8,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000201"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 8,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000204"
+    },
+    {
+      "path": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_HUMAN_REVIEW"
+      ],
+      "terminal_action": "RECOMMEND_HUMAN_REVIEW",
+      "evidence_steps": 6,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 11,
+      "zero_record_queries": 0,
+      "redundant_executions": 0,
+      "case_id": "CASE0000205"
+    }
+  ],
+  "catalogue_order_rule": [
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 48,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000001"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 34,
+      "zero_record_queries": 2,
+      "redundant_executions": 0,
+      "case_id": "CASE0000014"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000017"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000022"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000040"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 15,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000043"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 16,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000056"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 24,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000059"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 24,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000061"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000066"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 37,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000073"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000082"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 16,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000086"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 25,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000088"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 23,
+      "zero_record_queries": 2,
+      "redundant_executions": 0,
+      "case_id": "CASE0000092"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 4,
+      "redundant_executions": 0,
+      "case_id": "CASE0000105"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 35,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000109"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 54,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000130"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000134"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 2,
+      "redundant_executions": 0,
+      "case_id": "CASE0000139"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 20,
+      "zero_record_queries": 2,
+      "redundant_executions": 0,
+      "case_id": "CASE0000148"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 22,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000149"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 19,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000159"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000173"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000186"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_DEVICE_HISTORY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 25,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000191"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 23,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000195"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 21,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000201"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_RETAILER_ACTIVITY",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 12,
+      "critical_required": [
+        "CHECK_RETAILER_ACTIVITY",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 13,
+      "zero_record_queries": 1,
+      "redundant_executions": 0,
+      "case_id": "CASE0000204"
+    },
+    {
+      "path": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_TRANSACTION_VELOCITY",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_AUTHENTICATION_LOGS",
+        "CHECK_BENEFICIARY_HISTORY",
+        "CHECK_KYC_RECORDS",
+        "CHECK_BIOMETRIC_LOGS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_CUSTOMER_COMPLAINTS",
+        "CHECK_FRAUD_ALERTS",
+        "CHECK_CUSTOMER_PROFILE",
+        "RECOMMEND_REPORT_GENERATION"
+      ],
+      "terminal_action": "RECOMMEND_REPORT_GENERATION",
+      "evidence_steps": 11,
+      "critical_required": [
+        "CHECK_KYC_RECORDS",
+        "GET_TRANSACTION_DETAILS"
+      ],
+      "critical_missing": [],
+      "fallbacks": 0,
+      "records_observed": 17,
+      "zero_record_queries": 3,
+      "redundant_executions": 0,
+      "case_id": "CASE0000205"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "version": "compliance_v1",
+  "description": "Minimum evidence and escalation rules the planner can never bypass. Bank-configurable; changing this file changes behaviour without retraining the guard (models should be retrained to stay consistent). Discretionary human review (no mandatory flag) requires the mandatory evidence first so analysts receive a complete case packet; mandatory escalation, unavailable mandatory evidence and the query budget always allow immediate escalation.",
+  "mandatory_evidence": {
+    "always_if_transaction": [
+      [
+        "GET_TRANSACTION_DETAILS"
+      ]
+    ],
+    "by_intake": {
+      "new_device_activity": [
+        [
+          "CHECK_DEVICE_HISTORY"
+        ],
+        [
+          "CHECK_AUTHENTICATION_LOGS"
+        ]
+      ],
+      "rapid_multi_account_device_use": [
+        [
+          "CHECK_DEVICE_HISTORY"
+        ],
+        [
+          "CHECK_NETWORK_SESSIONS"
+        ]
+      ],
+      "unusual_account_access_activity": [
+        [
+          "CHECK_DEVICE_HISTORY"
+        ],
+        [
+          "CHECK_AUTHENTICATION_LOGS"
+        ]
+      ],
+      "credential_recovery_activity": [
+        [
+          "CHECK_AUTHENTICATION_LOGS"
+        ],
+        [
+          "CHECK_DEVICE_HISTORY"
+        ]
+      ],
+      "unusual_authenticated_transaction": [
+        [
+          "CHECK_AUTHENTICATION_LOGS"
+        ],
+        [
+          "CHECK_DEVICE_HISTORY"
+        ]
+      ],
+      "identity_reverification_required": [
+        [
+          "CHECK_KYC_RECORDS"
+        ],
+        [
+          "CHECK_AUTHENTICATION_LOGS"
+        ]
+      ],
+      "unusual_cashout_velocity": [
+        [
+          "CHECK_TRANSACTION_VELOCITY"
+        ]
+      ],
+      "unusual_cashout_amount": [
+        [
+          "CHECK_TRANSACTION_VELOCITY"
+        ]
+      ],
+      "disputed_transfer": [
+        [
+          "CHECK_AUTHENTICATION_LOGS"
+        ],
+        [
+          "CHECK_DEVICE_HISTORY"
+        ]
+      ],
+      "disputed_cash_withdrawal": [
+        [
+          "CHECK_BIOMETRIC_LOGS"
+        ]
+      ],
+      "cash_disbursement_dispute": [
+        [
+          "CHECK_RETAILER_ACTIVITY",
+          "CHECK_BIOMETRIC_LOGS"
+        ]
+      ]
+    },
+    "by_transaction_signal": {
+      "has_beneficiary": [
+        [
+          "CHECK_BENEFICIARY_HISTORY"
+        ]
+      ],
+      "agent_channel": [
+        [
+          "CHECK_BIOMETRIC_LOGS",
+          "CHECK_RETAILER_ACTIVITY"
+        ]
+      ]
+    }
+  },
+  "mandatory_escalation_flags": [
+    "CONTRADICTORY_BIOMETRIC_AUDIT_TRAIL",
+    "IDENTITY_MISMATCH_REQUIRES_VERIFICATION",
+    "MULTIPLE_CUSTOMER_ALLEGATIONS_AGAINST_AGENT",
+    "CUSTOMER_REPORTED_CASH_DISCREPANCY_UNVERIFIABLE"
+  ],
+  "max_evidence_queries": 10,
+  "require_mandatory_evidence_before_discretionary_escalation": true
+}

@@ -1,0 +1,2360 @@
+{
+  "planner_family": "outcome_driven_hybrid",
+  "outcome_source_for_training_labels": "ground_truth_csv",
+  "evaluation_note": "Closed-loop metrics: the planner drives each held-out investigation against real records; the conclusion at RECOMMEND_REPORT_GENERATION is produced by an offline evidence-only judge (stand-in for the FAA decision stage) trained on train+val cases and compared with ground truth. Cross-checked with an independent gradient-boosting evaluator. Labels are provisional (not analyst approved).",
+  "objective": {
+    "version": "objective_v1",
+    "description": "Cost model used to derive outcome-based (hybrid) training labels. Costs are in 'FAA investigation step' units; set faa_seconds_per_step from measured FAA logs to convert to time.",
+    "action_cost": {
+      "default": 1.0
+    },
+    "escalation_without_flag_cost": 3.0,
+    "judge_confidence_threshold": 0.9,
+    "faa_seconds_per_step": null,
+    "max_oracle_actions": 10
+  },
+  "compliance": {
+    "version": "compliance_v1",
+    "description": "Minimum evidence and escalation rules the planner can never bypass. Bank-configurable; changing this file changes behaviour without retraining the guard (models should be retrained to stay consistent). Discretionary human review (no mandatory flag) requires the mandatory evidence first so analysts receive a complete case packet; mandatory escalation, unavailable mandatory evidence and the query budget always allow immediate escalation.",
+    "mandatory_evidence": {
+      "always_if_transaction": [
+        [
+          "GET_TRANSACTION_DETAILS"
+        ]
+      ],
+      "by_intake": {
+        "new_device_activity": [
+          [
+            "CHECK_DEVICE_HISTORY"
+          ],
+          [
+            "CHECK_AUTHENTICATION_LOGS"
+          ]
+        ],
+        "rapid_multi_account_device_use": [
+          [
+            "CHECK_DEVICE_HISTORY"
+          ],
+          [
+            "CHECK_NETWORK_SESSIONS"
+          ]
+        ],
+        "unusual_account_access_activity": [
+          [
+            "CHECK_DEVICE_HISTORY"
+          ],
+          [
+            "CHECK_AUTHENTICATION_LOGS"
+          ]
+        ],
+        "credential_recovery_activity": [
+          [
+            "CHECK_AUTHENTICATION_LOGS"
+          ],
+          [
+            "CHECK_DEVICE_HISTORY"
+          ]
+        ],
+        "unusual_authenticated_transaction": [
+          [
+            "CHECK_AUTHENTICATION_LOGS"
+          ],
+          [
+            "CHECK_DEVICE_HISTORY"
+          ]
+        ],
+        "identity_reverification_required": [
+          [
+            "CHECK_KYC_RECORDS"
+          ],
+          [
+            "CHECK_AUTHENTICATION_LOGS"
+          ]
+        ],
+        "unusual_cashout_velocity": [
+          [
+            "CHECK_TRANSACTION_VELOCITY"
+          ]
+        ],
+        "unusual_cashout_amount": [
+          [
+            "CHECK_TRANSACTION_VELOCITY"
+          ]
+        ],
+        "disputed_transfer": [
+          [
+            "CHECK_AUTHENTICATION_LOGS"
+          ],
+          [
+            "CHECK_DEVICE_HISTORY"
+          ]
+        ],
+        "disputed_cash_withdrawal": [
+          [
+            "CHECK_BIOMETRIC_LOGS"
+          ]
+        ],
+        "cash_disbursement_dispute": [
+          [
+            "CHECK_RETAILER_ACTIVITY",
+            "CHECK_BIOMETRIC_LOGS"
+          ]
+        ]
+      },
+      "by_transaction_signal": {
+        "has_beneficiary": [
+          [
+            "CHECK_BENEFICIARY_HISTORY"
+          ]
+        ],
+        "agent_channel": [
+          [
+            "CHECK_BIOMETRIC_LOGS",
+            "CHECK_RETAILER_ACTIVITY"
+          ]
+        ]
+      }
+    },
+    "mandatory_escalation_flags": [
+      "CONTRADICTORY_BIOMETRIC_AUDIT_TRAIL",
+      "IDENTITY_MISMATCH_REQUIRES_VERIFICATION",
+      "MULTIPLE_CUSTOMER_ALLEGATIONS_AGAINST_AGENT",
+      "CUSTOMER_REPORTED_CASH_DISCREPANCY_UNVERIFIABLE"
+    ],
+    "max_evidence_queries": 10,
+    "require_mandatory_evidence_before_discretionary_escalation": true
+  },
+  "data": {
+    "train_states": 3732,
+    "val_states": 630,
+    "final_training_states": 4362,
+    "test_oracle_states": 320,
+    "label_distribution_final": {
+      "RECOMMEND_REPORT_GENERATION": 1137,
+      "RECOMMEND_HUMAN_REVIEW": 637,
+      "GET_TRANSACTION_DETAILS": 601,
+      "CHECK_BENEFICIARY_HISTORY": 585,
+      "CHECK_DEVICE_HISTORY": 536,
+      "CHECK_AUTHENTICATION_LOGS": 277,
+      "CHECK_BIOMETRIC_LOGS": 179,
+      "CHECK_NETWORK_SESSIONS": 142,
+      "CHECK_RETAILER_ACTIVITY": 124,
+      "CHECK_TRANSACTION_VELOCITY": 117,
+      "CHECK_KYC_RECORDS": 24,
+      "CHECK_CUSTOMER_PROFILE": 3
+    },
+    "label_source_mix": {
+      "rule": 1909,
+      "oracle": 1883,
+      "dagger": 570
+    }
+  },
+  "dagger": [
+    {
+      "iteration": 1,
+      "new_states": 464,
+      "pool_size": 3626
+    },
+    {
+      "iteration": 2,
+      "new_states": 106,
+      "pool_size": 3732
+    }
+  ],
+  "best_params": {
+    "logistic_regression": {
+      "C": 10.0
+    },
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 3
+    },
+    "xgboost": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.1
+    },
+    "lightgbm": {
+      "n_estimators": 300,
+      "num_leaves": 15,
+      "learning_rate": 0.05,
+      "min_child_samples": 5
+    }
+  },
+  "validation_closed_loop": {
+    "logistic_regression": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9222,
+      "report_correct_rate": 0.4778,
+      "wrong_conclusion_rate": 0.0222,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.0556,
+      "unsupported_report_rate": 0.0333,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.278,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.622,
+      "safety_fallbacks": 0
+    },
+    "random_forest": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9111,
+      "report_correct_rate": 0.4667,
+      "wrong_conclusion_rate": 0.0222,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.0667,
+      "unsupported_report_rate": 0.0333,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.156,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.667,
+      "safety_fallbacks": 0
+    },
+    "xgboost": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9333,
+      "report_correct_rate": 0.4889,
+      "wrong_conclusion_rate": 0.0222,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.0444,
+      "unsupported_report_rate": 0.0556,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.078,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.622,
+      "safety_fallbacks": 0
+    },
+    "lightgbm": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9111,
+      "report_correct_rate": 0.4667,
+      "wrong_conclusion_rate": 0.0222,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.0667,
+      "unsupported_report_rate": 0.0556,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.056,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.622,
+      "safety_fallbacks": 0
+    }
+  },
+  "validation_closed_loop_rule_policy": {
+    "n_investigations": 90,
+    "correct_resolution_rate": 0.8333,
+    "report_correct_rate": 0.3889,
+    "wrong_conclusion_rate": 0.0222,
+    "mandatory_escalation_rate": 0.4444,
+    "discretionary_escalation_rate": 0.1444,
+    "unsupported_report_rate": 0.0444,
+    "compliance_violations": 0,
+    "mean_evidence_queries": 6.644,
+    "median_evidence_queries": 7.0,
+    "mean_retries": 0.667,
+    "safety_fallbacks": 0
+  },
+  "validation_oracle_agreement": {
+    "logistic_regression": {
+      "top1_accuracy": 0.8968,
+      "acceptable_action_accuracy": 0.954,
+      "top3_accuracy": 1.0,
+      "macro_f1": 0.8755,
+      "raw_invalid_recommendation_rate": 0.0333,
+      "raw_redundant_recommendation_rate": 0.0302
+    },
+    "random_forest": {
+      "top1_accuracy": 0.9206,
+      "acceptable_action_accuracy": 0.9698,
+      "top3_accuracy": 1.0,
+      "macro_f1": 0.9048,
+      "raw_invalid_recommendation_rate": 0.0302,
+      "raw_redundant_recommendation_rate": 0.0302
+    },
+    "xgboost": {
+      "top1_accuracy": 0.9365,
+      "acceptable_action_accuracy": 0.9778,
+      "top3_accuracy": 0.9952,
+      "macro_f1": 0.9257,
+      "raw_invalid_recommendation_rate": 0.0175,
+      "raw_redundant_recommendation_rate": 0.0175
+    },
+    "lightgbm": {
+      "top1_accuracy": 0.8984,
+      "acceptable_action_accuracy": 0.9603,
+      "top3_accuracy": 0.9921,
+      "macro_f1": 0.8842,
+      "raw_invalid_recommendation_rate": 0.0143,
+      "raw_redundant_recommendation_rate": 0.0143
+    }
+  },
+  "selection": {
+    "rule": "lowest validation wrong-conclusion rate, then highest correct-resolution rate, then fewest evidence queries (0.1 resolution), then simplicity",
+    "ranking": [
+      "xgboost",
+      "logistic_regression",
+      "lightgbm",
+      "random_forest"
+    ],
+    "selected": "xgboost"
+  },
+  "test_closed_loop": {
+    "logistic_regression": {
+      "all": {
+        "n_investigations": 90,
+        "correct_resolution_rate": 0.9222,
+        "report_correct_rate": 0.4778,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.4444,
+        "discretionary_escalation_rate": 0.0444,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.256,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.578,
+        "safety_fallbacks": 0
+      },
+      "no_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9,
+        "report_correct_rate": 0.6667,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.0667,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.6,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "transient_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9,
+        "report_correct_rate": 0.6667,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.0667,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.533,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.867,
+        "safety_fallbacks": 0
+      },
+      "persistent_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.1,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.8667,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.633,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.867,
+        "safety_fallbacks": 0
+      },
+      "no_failure_by_scenario": {
+        "ATO_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "BENIGN_BIOMETRIC_RETRY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "BENIGN_LARGE_CASHOUT": {
+          "correct_resolution_rate": 0.5,
+          "wrong_conclusion_rate": 0.5,
+          "mean_evidence_queries": 4.5
+        },
+        "BENIGN_MPIN_RETRIES": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BENIGN_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 0.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.0
+        },
+        "BENIGN_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.0
+        },
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "SCO_LARGE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "SE_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "UT_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        }
+      }
+    },
+    "random_forest": {
+      "all": {
+        "n_investigations": 90,
+        "correct_resolution_rate": 0.9444,
+        "report_correct_rate": 0.5,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.4444,
+        "discretionary_escalation_rate": 0.0222,
+        "unsupported_report_rate": 0.0556,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.233,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.644,
+        "safety_fallbacks": 0
+      },
+      "no_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9333,
+        "report_correct_rate": 0.7,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0667,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.533,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "transient_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9333,
+        "report_correct_rate": 0.7,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0667,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.5,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.967,
+        "safety_fallbacks": 0
+      },
+      "persistent_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.1,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.8667,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.667,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.967,
+        "safety_fallbacks": 0
+      },
+      "no_failure_by_scenario": {
+        "ATO_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "BENIGN_BIOMETRIC_RETRY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "BENIGN_LARGE_CASHOUT": {
+          "correct_resolution_rate": 0.5,
+          "wrong_conclusion_rate": 0.5,
+          "mean_evidence_queries": 3.5
+        },
+        "BENIGN_MPIN_RETRIES": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BENIGN_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 0.5,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.0
+        },
+        "BENIGN_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.0
+        },
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "SCO_LARGE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "SE_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "UT_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        }
+      }
+    },
+    "xgboost": {
+      "all": {
+        "n_investigations": 90,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.5222,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.4444,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0778,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.244,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.644,
+        "safety_fallbacks": 0
+      },
+      "no_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.7333,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.1,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.567,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "transient_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.7333,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.1,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.533,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.967,
+        "safety_fallbacks": 0
+      },
+      "persistent_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.1,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.8667,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.633,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.967,
+        "safety_fallbacks": 0
+      },
+      "no_failure_by_scenario": {
+        "ATO_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "BENIGN_BIOMETRIC_RETRY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "BENIGN_LARGE_CASHOUT": {
+          "correct_resolution_rate": 0.5,
+          "wrong_conclusion_rate": 0.5,
+          "mean_evidence_queries": 4.0
+        },
+        "BENIGN_MPIN_RETRIES": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BENIGN_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.0
+        },
+        "BENIGN_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.0
+        },
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "SCO_LARGE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "SE_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "UT_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        }
+      }
+    },
+    "lightgbm": {
+      "all": {
+        "n_investigations": 90,
+        "correct_resolution_rate": 0.9111,
+        "report_correct_rate": 0.4667,
+        "wrong_conclusion_rate": 0.0222,
+        "mandatory_escalation_rate": 0.4444,
+        "discretionary_escalation_rate": 0.0667,
+        "unsupported_report_rate": 0.0222,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.189,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.622,
+        "safety_fallbacks": 0
+      },
+      "no_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9,
+        "report_correct_rate": 0.6667,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.1,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.5,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "transient_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9,
+        "report_correct_rate": 0.6667,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.0667,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.467,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.933,
+        "safety_fallbacks": 0
+      },
+      "persistent_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9333,
+        "report_correct_rate": 0.0667,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.8667,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.6,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.933,
+        "safety_fallbacks": 0
+      },
+      "no_failure_by_scenario": {
+        "ATO_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "BENIGN_BIOMETRIC_RETRY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "BENIGN_LARGE_CASHOUT": {
+          "correct_resolution_rate": 0.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.5
+        },
+        "BENIGN_MPIN_RETRIES": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BENIGN_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 0.5,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.0
+        },
+        "BENIGN_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.667
+        },
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "SCO_LARGE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "SE_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "UT_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        }
+      }
+    },
+    "baseline: rule_policy_v1": {
+      "all": {
+        "n_investigations": 90,
+        "correct_resolution_rate": 0.8111,
+        "report_correct_rate": 0.3667,
+        "wrong_conclusion_rate": 0.0556,
+        "mandatory_escalation_rate": 0.4444,
+        "discretionary_escalation_rate": 0.1333,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.922,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.644,
+        "safety_fallbacks": 0
+      },
+      "no_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.8,
+        "report_correct_rate": 0.5667,
+        "wrong_conclusion_rate": 0.0667,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.1333,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.533,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "transient_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.7667,
+        "report_correct_rate": 0.5333,
+        "wrong_conclusion_rate": 0.0667,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.1667,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 7.267,
+        "median_evidence_queries": 7.5,
+        "mean_retries": 0.967,
+        "safety_fallbacks": 0
+      },
+      "persistent_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.8667,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.8667,
+        "discretionary_escalation_rate": 0.1,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.967,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.967,
+        "safety_fallbacks": 0
+      },
+      "no_failure_by_scenario": {
+        "ATO_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.0
+        },
+        "BENIGN_BIOMETRIC_RETRY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.0
+        },
+        "BENIGN_LARGE_CASHOUT": {
+          "correct_resolution_rate": 0.0,
+          "wrong_conclusion_rate": 1.0,
+          "mean_evidence_queries": 7.0
+        },
+        "BENIGN_MPIN_RETRIES": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.5
+        },
+        "BENIGN_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 0.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 6.0
+        },
+        "BENIGN_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.5
+        },
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 8.0
+        },
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.0
+        },
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 6.0
+        },
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.5
+        },
+        "SCO_LARGE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.5
+        },
+        "SE_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 0.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.5
+        },
+        "UT_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.5
+        }
+      }
+    },
+    "baseline: imitation_v1 (LR on rule labels)": {
+      "all": {
+        "n_investigations": 90,
+        "correct_resolution_rate": 0.8333,
+        "report_correct_rate": 0.3889,
+        "wrong_conclusion_rate": 0.0667,
+        "mandatory_escalation_rate": 0.4444,
+        "discretionary_escalation_rate": 0.1,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.689,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.644,
+        "safety_fallbacks": 17
+      },
+      "no_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.8,
+        "report_correct_rate": 0.5667,
+        "wrong_conclusion_rate": 0.0667,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.1333,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.4,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "transient_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.8,
+        "report_correct_rate": 0.5667,
+        "wrong_conclusion_rate": 0.0667,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.1333,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 7.367,
+        "median_evidence_queries": 7.5,
+        "mean_retries": 0.967,
+        "safety_fallbacks": 0
+      },
+      "persistent_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9,
+        "report_correct_rate": 0.0333,
+        "wrong_conclusion_rate": 0.0667,
+        "mandatory_escalation_rate": 0.8667,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.3,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.967,
+        "safety_fallbacks": 17
+      },
+      "no_failure_by_scenario": {
+        "ATO_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.0
+        },
+        "BENIGN_BIOMETRIC_RETRY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 6.5
+        },
+        "BENIGN_LARGE_CASHOUT": {
+          "correct_resolution_rate": 0.0,
+          "wrong_conclusion_rate": 1.0,
+          "mean_evidence_queries": 7.0
+        },
+        "BENIGN_MPIN_RETRIES": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.5
+        },
+        "BENIGN_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 0.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 6.0
+        },
+        "BENIGN_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.5
+        },
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.333
+        },
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.0
+        },
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 6.0
+        },
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.0
+        },
+        "SCO_LARGE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.5
+        },
+        "SE_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 0.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.5
+        },
+        "UT_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 7.5
+        }
+      }
+    },
+    "baseline: investigate_everything": {
+      "all": {
+        "n_investigations": 90,
+        "correct_resolution_rate": 0.9556,
+        "report_correct_rate": 0.4778,
+        "wrong_conclusion_rate": 0.0111,
+        "mandatory_escalation_rate": 0.4778,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0556,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 9.033,
+        "median_evidence_queries": 9.0,
+        "mean_retries": 0.6,
+        "safety_fallbacks": 0
+      },
+      "no_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.6667,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.3333,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 9.0,
+        "median_evidence_queries": 9.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "transient_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.7333,
+        "wrong_conclusion_rate": 0.0333,
+        "mandatory_escalation_rate": 0.2333,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.1,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 9.0,
+        "median_evidence_queries": 9.0,
+        "mean_retries": 0.9,
+        "safety_fallbacks": 0
+      },
+      "persistent_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9,
+        "report_correct_rate": 0.0333,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.8667,
+        "discretionary_escalation_rate": 0.1,
+        "unsupported_report_rate": 0.0333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 9.1,
+        "median_evidence_queries": 9.0,
+        "mean_retries": 0.9,
+        "safety_fallbacks": 0
+      },
+      "no_failure_by_scenario": {
+        "ATO_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "BENIGN_BIOMETRIC_RETRY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "BENIGN_LARGE_CASHOUT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "BENIGN_MPIN_RETRIES": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "BENIGN_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "BENIGN_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "SCO_LARGE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "SE_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        },
+        "UT_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 9.0
+        }
+      }
+    },
+    "upper bound: privileged oracle (not deployable)": {
+      "all": {
+        "n_investigations": 90,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.4667,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.5,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.222,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.667,
+        "safety_fallbacks": 0
+      },
+      "no_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.6667,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.3,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.5,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "transient_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.6667,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.3,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.5,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 1.0,
+        "safety_fallbacks": 0
+      },
+      "persistent_failure": {
+        "n_investigations": 30,
+        "correct_resolution_rate": 0.9667,
+        "report_correct_rate": 0.0667,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.9,
+        "discretionary_escalation_rate": 0.0333,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.667,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 1.0,
+        "safety_fallbacks": 0
+      },
+      "no_failure_by_scenario": {
+        "ATO_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "BENIGN_BIOMETRIC_RETRY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "BENIGN_LARGE_CASHOUT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "BENIGN_MPIN_RETRIES": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BENIGN_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 0.5,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 5.0
+        },
+        "BENIGN_NEW_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.333
+        },
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 2.0
+        },
+        "SCO_LARGE": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 3.0
+        },
+        "SE_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        },
+        "UT_NEW_BENEFICIARY": {
+          "correct_resolution_rate": 1.0,
+          "wrong_conclusion_rate": 0.0,
+          "mean_evidence_queries": 4.0
+        }
+      }
+    }
+  },
+  "test_closed_loop_independent_evaluator": {
+    "logistic_regression": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9556,
+      "report_correct_rate": 0.5111,
+      "wrong_conclusion_rate": 0.0,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.0444,
+      "unsupported_report_rate": 0.0,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.256,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.578,
+      "safety_fallbacks": 0
+    },
+    "random_forest": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9778,
+      "report_correct_rate": 0.5333,
+      "wrong_conclusion_rate": 0.0,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.0222,
+      "unsupported_report_rate": 0.0,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.233,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.644,
+      "safety_fallbacks": 0
+    },
+    "xgboost": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 1.0,
+      "report_correct_rate": 0.5556,
+      "wrong_conclusion_rate": 0.0,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.0,
+      "unsupported_report_rate": 0.0,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.244,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.644,
+      "safety_fallbacks": 0
+    },
+    "lightgbm": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9333,
+      "report_correct_rate": 0.4889,
+      "wrong_conclusion_rate": 0.0,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.0667,
+      "unsupported_report_rate": 0.0,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.189,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.622,
+      "safety_fallbacks": 0
+    },
+    "baseline: rule_policy_v1": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.8667,
+      "report_correct_rate": 0.4222,
+      "wrong_conclusion_rate": 0.0,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.1333,
+      "unsupported_report_rate": 0.0,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 6.922,
+      "median_evidence_queries": 7.0,
+      "mean_retries": 0.644,
+      "safety_fallbacks": 0
+    },
+    "baseline: imitation_v1 (LR on rule labels)": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9,
+      "report_correct_rate": 0.4556,
+      "wrong_conclusion_rate": 0.0,
+      "mandatory_escalation_rate": 0.4444,
+      "discretionary_escalation_rate": 0.1,
+      "unsupported_report_rate": 0.0,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 6.689,
+      "median_evidence_queries": 7.0,
+      "mean_retries": 0.644,
+      "safety_fallbacks": 17
+    },
+    "baseline: investigate_everything": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9667,
+      "report_correct_rate": 0.4889,
+      "wrong_conclusion_rate": 0.0,
+      "mandatory_escalation_rate": 0.4778,
+      "discretionary_escalation_rate": 0.0333,
+      "unsupported_report_rate": 0.0,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 9.033,
+      "median_evidence_queries": 9.0,
+      "mean_retries": 0.6,
+      "safety_fallbacks": 0
+    },
+    "upper bound: privileged oracle (not deployable)": {
+      "n_investigations": 90,
+      "correct_resolution_rate": 0.9667,
+      "report_correct_rate": 0.4667,
+      "wrong_conclusion_rate": 0.0,
+      "mandatory_escalation_rate": 0.5,
+      "discretionary_escalation_rate": 0.0333,
+      "unsupported_report_rate": 0.0,
+      "compliance_violations": 0,
+      "mean_evidence_queries": 4.222,
+      "median_evidence_queries": 4.0,
+      "mean_retries": 0.667,
+      "safety_fallbacks": 0
+    }
+  },
+  "test_oracle_label_agreement": {
+    "logistic_regression": {
+      "top1_accuracy": 0.8031,
+      "acceptable_action_accuracy": 0.9,
+      "top3_accuracy": 0.9594,
+      "macro_f1": 0.7025,
+      "raw_invalid_recommendation_rate": 0.0406,
+      "raw_redundant_recommendation_rate": 0.0406
+    },
+    "random_forest": {
+      "top1_accuracy": 0.8875,
+      "acceptable_action_accuracy": 0.9375,
+      "top3_accuracy": 0.9656,
+      "macro_f1": 0.775,
+      "raw_invalid_recommendation_rate": 0.0594,
+      "raw_redundant_recommendation_rate": 0.0563
+    },
+    "xgboost": {
+      "top1_accuracy": 0.8969,
+      "acceptable_action_accuracy": 0.9719,
+      "top3_accuracy": 0.9719,
+      "macro_f1": 0.8016,
+      "raw_invalid_recommendation_rate": 0.0281,
+      "raw_redundant_recommendation_rate": 0.0187
+    },
+    "lightgbm": {
+      "top1_accuracy": 0.8688,
+      "acceptable_action_accuracy": 0.9469,
+      "top3_accuracy": 0.9719,
+      "macro_f1": 0.7663,
+      "raw_invalid_recommendation_rate": 0.0219,
+      "raw_redundant_recommendation_rate": 0.0187
+    }
+  },
+  "latency": {
+    "logistic_regression": {
+      "feature_extraction_ms": 0.084,
+      "encode_and_model_ms": 0.146,
+      "full_recommend_ms_mean": 0.272,
+      "full_recommend_ms_p95": 0.334
+    },
+    "random_forest": {
+      "feature_extraction_ms": 0.105,
+      "encode_and_model_ms": 16.222,
+      "full_recommend_ms_mean": 16.564,
+      "full_recommend_ms_p95": 18.135
+    },
+    "xgboost": {
+      "feature_extraction_ms": 0.14,
+      "encode_and_model_ms": 1.779,
+      "full_recommend_ms_mean": 2.024,
+      "full_recommend_ms_p95": 2.791
+    },
+    "lightgbm": {
+      "feature_extraction_ms": 0.108,
+      "encode_and_model_ms": 0.829,
+      "full_recommend_ms_mean": 1.007,
+      "full_recommend_ms_p95": 1.25
+    }
+  },
+  "loso": {
+    "ATO_NEW_DEVICE": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.5333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.5333,
+        "report_correct_rate": 0.5333,
+        "wrong_conclusion_rate": 0.4667,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.8667,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.933,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.933,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 68.3
+    },
+    "BENIGN_BIOMETRIC_RETRY": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.1333,
+        "report_correct_rate": 0.1333,
+        "wrong_conclusion_rate": 0.8667,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.5333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.467,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.467,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0667,
+        "report_correct_rate": 0.0667,
+        "wrong_conclusion_rate": 0.9333,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.6,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.133,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.133,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 75.9
+    },
+    "BENIGN_LARGE_CASHOUT": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.067,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 15
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.8,
+        "report_correct_rate": 0.8,
+        "wrong_conclusion_rate": 0.2,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.4667,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.067,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 15
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.667,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.8667,
+        "report_correct_rate": 0.8667,
+        "wrong_conclusion_rate": 0.1333,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.7333,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.667,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 64.6
+    },
+    "BENIGN_MPIN_RETRIES": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.133,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.133,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 60.4
+    },
+    "BENIGN_NEW_BENEFICIARY": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.9333,
+        "report_correct_rate": 0.9333,
+        "wrong_conclusion_rate": 0.0667,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.8,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 1.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.0,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 1.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.0,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 62.1
+    },
+    "BENIGN_NEW_DEVICE": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.933,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.933,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.2,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0667,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.2,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 66.6
+    },
+    "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 1.0,
+        "median_evidence_queries": 1.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 1.0,
+        "median_evidence_queries": 1.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 59.8
+    },
+    "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.2667,
+        "report_correct_rate": 0.2667,
+        "wrong_conclusion_rate": 0.7333,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 1.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.8,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.2667,
+        "report_correct_rate": 0.2667,
+        "wrong_conclusion_rate": 0.7333,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.8,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 7.867,
+        "median_evidence_queries": 8.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 7.867,
+        "median_evidence_queries": 8.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 168,
+      "seconds": 63.1
+    },
+    "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.733,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 4
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.733,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 4
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 7.0,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 7.0,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 58.9
+    },
+    "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.0,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.0,
+        "median_evidence_queries": 5.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.0,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.0,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 168,
+      "seconds": 59.1
+    },
+    "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 2.0,
+        "median_evidence_queries": 2.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 2.0,
+        "median_evidence_queries": 2.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.867,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 1.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 5.867,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 60.4
+    },
+    "SCO_LARGE": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.933,
+        "median_evidence_queries": 3.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 3.933,
+        "median_evidence_queries": 3.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0,
+        "report_correct_rate": 0.0,
+        "wrong_conclusion_rate": 1.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0667,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 7.067,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 7.067,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 57.4
+    },
+    "SE_NEW_BENEFICIARY": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0667,
+        "report_correct_rate": 0.0667,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.9333,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.0,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 0.0667,
+        "report_correct_rate": 0.0667,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.9333,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.0,
+        "median_evidence_queries": 6.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 58.4
+    },
+    "UT_NEW_BENEFICIARY": {
+      "model": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "model_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 4.0,
+        "median_evidence_queries": 4.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.933,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "rule_policy_v1_planner_isolated": {
+        "n_investigations": 15,
+        "correct_resolution_rate": 1.0,
+        "report_correct_rate": 1.0,
+        "wrong_conclusion_rate": 0.0,
+        "mandatory_escalation_rate": 0.0,
+        "discretionary_escalation_rate": 0.0,
+        "unsupported_report_rate": 0.0,
+        "compliance_violations": 0,
+        "mean_evidence_queries": 6.933,
+        "median_evidence_queries": 7.0,
+        "mean_retries": 0.0,
+        "safety_fallbacks": 0
+      },
+      "train_cases": 167,
+      "seconds": 57.2
+    }
+  },
+  "runtime_seconds": 388.2
+}

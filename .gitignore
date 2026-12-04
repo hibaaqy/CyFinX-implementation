@@ -179,3 +179,18 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# ML Planner local files
+/cyfinx_ml_planner/data/raw/
+/cyfinx_ml_planner/data/evaluation_only/
+/cyfinx_ml_planner/data/*.zip
+/cyfinx_ml_planner/data/generated/*
+!/cyfinx_ml_planner/data/generated/dataset_summary.json
+
+/cyfinx_ml_planner/reports/**/*.log
+/cyfinx_ml_planner/**/__pycache__/
+/cyfinx_ml_planner/.pytest_cache/
+/cyfinx_ml_planner/.venv/
+/cyfinx_ml_planner/venv/
+.env
+.env.*

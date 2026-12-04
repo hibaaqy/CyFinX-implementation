@@ -1,0 +1,9 @@
+model,params,top1_accuracy,acceptable_action_accuracy,top3_accuracy,macro_f1,raw_invalid_recommendation_rate,raw_redundant_recommendation_rate
+logistic_regression,"{""C"": 1.0}",0.8952,0.946,0.9984,0.8829,0.0159,0.0159
+logistic_regression,"{""C"": 10.0}",0.9,0.9492,1.0,0.8845,0.0254,0.0254
+random_forest,"{""n_estimators"": 300, ""max_depth"": null, ""min_samples_leaf"": 1}",0.9254,0.9698,1.0,0.9156,0.0127,0.0127
+random_forest,"{""n_estimators"": 300, ""max_depth"": null, ""min_samples_leaf"": 3}",0.9302,0.9746,1.0,0.9135,0.027,0.027
+xgboost,"{""n_estimators"": 300, ""max_depth"": 4, ""learning_rate"": 0.1}",0.9381,0.9778,1.0,0.926,0.0111,0.0111
+xgboost,"{""n_estimators"": 400, ""max_depth"": 6, ""learning_rate"": 0.05}",0.9317,0.9778,1.0,0.9185,0.0111,0.0111
+lightgbm,"{""n_estimators"": 300, ""num_leaves"": 15, ""learning_rate"": 0.05, ""min_child_samples"": 5}",0.9175,0.9667,0.9952,0.9011,0.0111,0.0111
+lightgbm,"{""n_estimators"": 300, ""num_leaves"": 31, ""learning_rate"": 0.05, ""min_child_samples"": 10}",0.9016,0.9619,0.9952,0.8856,0.0095,0.0095

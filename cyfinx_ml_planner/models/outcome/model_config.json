@@ -1,0 +1,38 @@
+{
+  "selected_model": "xgboost",
+  "params": {
+    "logistic_regression": {
+      "C": 10.0
+    },
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 3
+    },
+    "xgboost": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.1
+    },
+    "lightgbm": {
+      "n_estimators": 300,
+      "num_leaves": 15,
+      "learning_rate": 0.05,
+      "min_child_samples": 5
+    }
+  },
+  "objective": {
+    "version": "objective_v1",
+    "description": "Cost model used to derive outcome-based (hybrid) training labels. Costs are in 'FAA investigation step' units; set faa_seconds_per_step from measured FAA logs to convert to time.",
+    "action_cost": {
+      "default": 1.0
+    },
+    "escalation_without_flag_cost": 3.0,
+    "judge_confidence_threshold": 0.9,
+    "faa_seconds_per_step": null,
+    "max_oracle_actions": 10
+  },
+  "compliance_version": "compliance_v1",
+  "outcome_source": "ground_truth_csv",
+  "seed": 42
+}

@@ -1,0 +1,9 @@
+{
+  "version": "objective_v1",
+  "description": "Cost model used to derive outcome-based (hybrid) training labels. Costs are in 'FAA investigation step' units; set faa_seconds_per_step from measured FAA logs to convert to time.",
+  "action_cost": {"default": 1.0},
+  "escalation_without_flag_cost": 3.0,
+  "judge_confidence_threshold": 0.9,
+  "faa_seconds_per_step": null,
+  "max_oracle_actions": 10
+}

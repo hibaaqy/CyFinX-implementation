@@ -1,0 +1,76 @@
+{
+  "seen_family_false_positive_rate_test": 0.0,
+  "unseen_family_detection_rate": {
+    "ATO_NEW_DEVICE": {
+      "flagged": 0.0,
+      "median_score": 0.6982531575497888,
+      "threshold": 1.0431354963969672
+    },
+    "BENIGN_BIOMETRIC_RETRY": {
+      "flagged": 0.0,
+      "median_score": 0.5860851618992613,
+      "threshold": 1.018817764976177
+    },
+    "BENIGN_LARGE_CASHOUT": {
+      "flagged": 0.0,
+      "median_score": 0.45012297906064347,
+      "threshold": 0.9658634964313954
+    },
+    "BENIGN_MPIN_RETRIES": {
+      "flagged": 0.0,
+      "median_score": 0.6891355472230322,
+      "threshold": 1.0645114543870602
+    },
+    "BENIGN_NEW_BENEFICIARY": {
+      "flagged": 0.0,
+      "median_score": 0.43089043770027524,
+      "threshold": 1.176610226903297
+    },
+    "BENIGN_NEW_DEVICE": {
+      "flagged": 0.0,
+      "median_score": 0.5857952586843199,
+      "threshold": 1.0265852135072313
+    },
+    "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": {
+      "flagged": 0.0,
+      "median_score": 0.5293475798307485,
+      "threshold": 1.048534471067156
+    },
+    "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": {
+      "flagged": 0.0,
+      "median_score": 0.5238475077720678,
+      "threshold": 0.9200673248943984
+    },
+    "DC_MULTI_ACCOUNT_SHARED_DEVICE": {
+      "flagged": 0.0,
+      "median_score": 0.583070953363238,
+      "threshold": 1.031884273650442
+    },
+    "KYC_REACTIVATION_IDENTITY_MISMATCH": {
+      "flagged": 1.0,
+      "median_score": 1.3996781678325907,
+      "threshold": 1.082279559089767
+    },
+    "RF_MULTI_CUSTOMER_CASH_SHORTFALL": {
+      "flagged": 0.06666666666666667,
+      "median_score": 0.6823339873043688,
+      "threshold": 1.0100242613234647
+    },
+    "SCO_LARGE": {
+      "flagged": 0.0,
+      "median_score": 0.2645477078232055,
+      "threshold": 1.0727385575990565
+    },
+    "SE_NEW_BENEFICIARY": {
+      "flagged": 0.0,
+      "median_score": 0.45576743116725654,
+      "threshold": 0.9560024241351729
+    },
+    "UT_NEW_BENEFICIARY": {
+      "flagged": 0.0,
+      "median_score": 0.3757880708868777,
+      "threshold": 1.0588850446977989
+    }
+  },
+  "mean_unseen_detection": 0.07619047619047618
+}

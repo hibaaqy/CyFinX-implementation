@@ -1,0 +1,33 @@
+{
+  "selected_model": "logistic_regression",
+  "params": {
+    "logistic_regression": {
+      "C": 1.0
+    },
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    "xgboost": {
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.1
+    },
+    "lightgbm": {
+      "n_estimators": 300,
+      "num_leaves": 31,
+      "learning_rate": 0.05,
+      "min_child_samples": 10
+    }
+  },
+  "seed": 42,
+  "label_source": "PROVISIONAL rule-generated reference labels (rule_policy_v1) - NOT analyst approved",
+  "excluded_features": [
+    "step_count"
+  ],
+  "policy_version": "rule_policy_v1",
+  "feature_schema_version": "planner_features_v2",
+  "final_training_data": "train + validation partitions",
+  "test_evaluated_once": true
+}

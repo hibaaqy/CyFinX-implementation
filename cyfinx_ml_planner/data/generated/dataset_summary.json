@@ -1,0 +1,278 @@
+{
+  "generated_at_seconds": 18.0,
+  "label_status": "PROVISIONAL rule-generated reference proposals (rule_policy_v1); 0 human-approved labels",
+  "original_cases_in_dataset": 210,
+  "cases_with_trajectories": 210,
+  "trajectories": 420,
+  "trajectories_by_variant": {
+    "main": 210,
+    "tool_failure": 210
+  },
+  "decision_records": 3212,
+  "decision_records_by_variant": {
+    "tool_failure": 1700,
+    "main": 1512
+  },
+  "steps_per_trajectory": {
+    "count": 420.0,
+    "mean": 7.65,
+    "std": 1.15,
+    "min": 5.0,
+    "25%": 7.0,
+    "50%": 8.0,
+    "75%": 9.0,
+    "max": 9.0
+  },
+  "fraud_cases": 135,
+  "legitimate_cases": 75,
+  "scenario_coverage_cases": {
+    "ATO_NEW_DEVICE": 15,
+    "BENIGN_BIOMETRIC_RETRY": 15,
+    "BENIGN_LARGE_CASHOUT": 15,
+    "BENIGN_MPIN_RETRIES": 15,
+    "BENIGN_NEW_BENEFICIARY": 15,
+    "BENIGN_NEW_DEVICE": 15,
+    "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 15,
+    "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 15,
+    "DC_MULTI_ACCOUNT_SHARED_DEVICE": 15,
+    "KYC_REACTIVATION_IDENTITY_MISMATCH": 15,
+    "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 15,
+    "SCO_LARGE": 15,
+    "SE_NEW_BENEFICIARY": 15,
+    "UT_NEW_BENEFICIARY": 15
+  },
+  "scenario_coverage_records": {
+    "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 268,
+    "DC_MULTI_ACCOUNT_SHARED_DEVICE": 255,
+    "SCO_LARGE": 255,
+    "ATO_NEW_DEVICE": 252,
+    "UT_NEW_BENEFICIARY": 251,
+    "BENIGN_LARGE_CASHOUT": 244,
+    "BENIGN_BIOMETRIC_RETRY": 228,
+    "BENIGN_NEW_BENEFICIARY": 225,
+    "KYC_REACTIVATION_IDENTITY_MISMATCH": 225,
+    "SE_NEW_BENEFICIARY": 224,
+    "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 220,
+    "BENIGN_NEW_DEVICE": 201,
+    "BENIGN_MPIN_RETRIES": 199,
+    "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 165
+  },
+  "examples_per_action": {
+    "GET_TRANSACTION_DETAILS": 435,
+    "CHECK_TRANSACTION_VELOCITY": 390,
+    "CHECK_DEVICE_HISTORY": 378,
+    "CHECK_AUTHENTICATION_LOGS": 463,
+    "CHECK_BENEFICIARY_HISTORY": 210,
+    "CHECK_KYC_RECORDS": 30,
+    "CHECK_BIOMETRIC_LOGS": 210,
+    "CHECK_NETWORK_SESSIONS": 217,
+    "CHECK_CUSTOMER_COMPLAINTS": 60,
+    "CHECK_FRAUD_ALERTS": 168,
+    "CHECK_RETAILER_ACTIVITY": 149,
+    "CHECK_CUSTOMER_PROFILE": 82,
+    "RECOMMEND_REPORT_GENERATION": 269,
+    "RECOMMEND_HUMAN_REVIEW": 151
+  },
+  "actions_never_labelled": [],
+  "records_with_alternatives": 1154,
+  "followup_labels": 17,
+  "unique_states": 2662,
+  "duplicate_state_records": 550,
+  "duplicate_states_with_conflicting_labels": 0,
+  "feature_count": 118,
+  "features_always_missing_pct_top": {
+    "f__maximum_alert_criticality": 100.0,
+    "f__customer_complaint_count": 96.4,
+    "f__retailer_related_complaint_count": 96.4,
+    "f__kyc_status": 93.9,
+    "f__kyc_rejected_present": 93.9,
+    "f__kyc_record_count": 93.9,
+    "f__kyc_identity_inconsistent": 93.9,
+    "f__fraud_alert_count": 93.8,
+    "f__customer_account_status": 93.8,
+    "f__account_age_days": 93.8,
+    "f__customer_segment": 93.8,
+    "f__retailer_status": 85.1,
+    "f__retailer_biometric_retry_count_24h": 85.1,
+    "f__retailer_type": 85.1,
+    "f__retailer_cashout_count_24h": 85.1
+  },
+  "mean_missing_feature_pct": 36.11,
+  "label_provenance_counts": {
+    "observed_faa_action (separate file, not used for training)": 5,
+    "rule_policy_v1+simulated_tool_failure": 1700,
+    "rule_policy_v1": 1512,
+    "human_approved": 0
+  },
+  "excluded_or_invalid_records": [],
+  "terminal_action_by_scenario": [
+    {
+      "Scenario_ID": "ATO_NEW_DEVICE",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "ATO_NEW_DEVICE",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BENIGN_BIOMETRIC_RETRY",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BENIGN_BIOMETRIC_RETRY",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BENIGN_LARGE_CASHOUT",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BENIGN_LARGE_CASHOUT",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BENIGN_MPIN_RETRIES",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BENIGN_MPIN_RETRIES",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BENIGN_NEW_BENEFICIARY",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "BENIGN_NEW_BENEFICIARY",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "BENIGN_NEW_DEVICE",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BENIGN_NEW_DEVICE",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "BIO_CROSS_AGENT_VERIFICATION_MISMATCH",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "BIO_CROSS_AGENT_VERIFICATION_MISMATCH",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "CC_STOLEN_CREDENTIAL_NEW_CONTEXT",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "CC_STOLEN_CREDENTIAL_NEW_CONTEXT",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "DC_MULTI_ACCOUNT_SHARED_DEVICE",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "DC_MULTI_ACCOUNT_SHARED_DEVICE",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "KYC_REACTIVATION_IDENTITY_MISMATCH",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "KYC_REACTIVATION_IDENTITY_MISMATCH",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "RF_MULTI_CUSTOMER_CASH_SHORTFALL",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "RF_MULTI_CUSTOMER_CASH_SHORTFALL",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "SCO_LARGE",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "SCO_LARGE",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 2,
+      "RECOMMEND_REPORT_GENERATION": 13
+    },
+    {
+      "Scenario_ID": "SE_NEW_BENEFICIARY",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 14,
+      "RECOMMEND_REPORT_GENERATION": 1
+    },
+    {
+      "Scenario_ID": "SE_NEW_BENEFICIARY",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 15,
+      "RECOMMEND_REPORT_GENERATION": 0
+    },
+    {
+      "Scenario_ID": "UT_NEW_BENEFICIARY",
+      "variant": "main",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    },
+    {
+      "Scenario_ID": "UT_NEW_BENEFICIARY",
+      "variant": "tool_failure",
+      "RECOMMEND_HUMAN_REVIEW": 0,
+      "RECOMMEND_REPORT_GENERATION": 15
+    }
+  ]
+}

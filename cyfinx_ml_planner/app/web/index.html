@@ -1,0 +1,376 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CyFinX | ML Investigation Planner</title><style>
+    :root{
+      --bg:#f6f8fc;
+      --panel:#ffffff;
+      --soft:#f7f9fc;
+      --line:#d9e1ec;
+      --text:#0f1f3a;
+      --muted:#6e7c91;
+      --blue:#0d66e8;
+      --blue-soft:#eaf3ff;
+      --green:#18a558;
+      --green-soft:#e9f8ef;
+      --purple:#8749e6;
+      --purple-soft:#f2ebff;
+      --orange:#eb9a18;
+      --orange-soft:#fff4e2;
+      --red:#ec4545;
+      --red-soft:#fff0f0;
+      --navy:#526985;
+      --shadow:0 8px 24px rgba(20,48,88,.06);
+    }
+    body.dark{
+      --bg:#07111f;
+      --panel:#0d1b2e;
+      --soft:#10233b;
+      --line:#243a59;
+      --text:#edf5ff;
+      --muted:#8ca3bf;
+      --blue-soft:#0b2b45;
+      --green-soft:#0c2c1b;
+      --purple-soft:#2a1644;
+      --orange-soft:#35270d;
+      --red-soft:#351010;
+      --navy:#6e84a0;
+      --shadow:0 8px 24px rgba(0,0,0,.18);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:.22s ease;
+    }
+    button,textarea{font:inherit}
+    .app{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:265px 1fr;
+    }
+    .sidebar{
+      background:var(--panel);
+      border-right:1px solid var(--line);
+      padding:18px 15px;
+    }
+    .brand{
+      padding:0 10px 14px;
+      border-bottom:1px solid var(--line);
+      margin-bottom:16px;
+    }
+    .brand h1{margin:0;font-size:28px;letter-spacing:-.5px}
+    .brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .sideCard{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:14px;
+      margin-bottom:14px;
+      box-shadow:var(--shadow);
+    }
+    .sideTitle{font-size:12px;font-weight:800;letter-spacing:.05em;margin-bottom:12px}
+    .timelineStep{
+      display:grid;
+      grid-template-columns:34px 1fr;
+      gap:8px;
+      position:relative;
+      margin-bottom:6px;
+      opacity:.55;
+      transition:.2s ease;
+    }
+    .timelineStep.visible{opacity:1}
+    .timelineStep:not(:last-child)::after{
+      content:"";
+      position:absolute;
+      left:16px;
+      top:31px;
+      width:1px;
+      height:36px;
+      background:#bcc8d8;
+    }
+    .circle{
+      width:30px;height:30px;border-radius:50%;
+      border:1px solid #b9c7d9;
+      display:grid;place-items:center;
+      font-size:12px;
+      background:var(--panel);
+      z-index:1;
+    }
+    .timelineStep.active .circle{
+      background:var(--blue);color:#fff;border-color:var(--blue)
+    }
+    .timelineStep.done .circle{
+      background:var(--green);color:#fff;border-color:var(--green)
+    }
+    .timelineStep .label{
+      font-size:12px;padding-top:2px;line-height:1.4;color:#365174;
+    }
+    body.dark .timelineStep .label{color:#9fb2cb}
+    .timelineStep.active .label{color:var(--blue);font-weight:700}
+    .progressWrap{display:flex;align-items:center;gap:18px}
+    .ring{
+      width:64px;height:64px;border-radius:50%;
+      background:conic-gradient(var(--blue) 0 var(--progress,10%), #e7edf5 var(--progress,10%) 100%);
+      position:relative;display:grid;place-items:center;
+    }
+    body.dark .ring{background:conic-gradient(var(--blue) 0 var(--progress,10%), #203650 var(--progress,10%) 100%)}
+    .ring::after{
+      content:"";position:absolute;inset:8px;border-radius:50%;background:var(--panel)
+    }
+    .ring strong{z-index:1;font-size:15px}
+    .sideStat{font-size:11px;color:var(--muted);margin-bottom:7px}
+    .sideStat b{display:block;color:var(--text);font-size:13px;margin-top:2px}
+
+    .main{padding:18px 20px 24px;max-width:1600px;width:100%;margin:0 auto}
+    .topbar{
+      display:flex;justify-content:space-between;gap:16px;
+      align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;
+    }
+    .topbar h2{margin:0;font-size:28px;letter-spacing:-.4px}
+    .sub{color:var(--muted);font-size:13px;margin-top:4px}
+    .topControls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .pill{
+      border:1px solid currentColor;background:var(--panel);
+      border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;
+    }
+    .pill.blue{color:var(--blue)}
+    .pill.green{color:var(--green)}
+    .pill.purple{color:var(--purple)}
+    .mode{
+      display:flex;gap:3px;border:1px solid var(--line);border-radius:999px;
+      padding:4px;background:var(--panel);box-shadow:var(--shadow)
+    }
+    .mode button{
+      border:0;background:transparent;padding:7px 12px;border-radius:999px;
+      color:var(--muted);font-weight:700;cursor:pointer
+    }
+    .mode button.active{background:var(--blue);color:#fff}
+
+    .panel{
+      background:var(--panel);border:1px solid var(--line);border-radius:13px;
+      box-shadow:var(--shadow);padding:16px;margin-bottom:14px
+    }
+    .alertHeader{
+      display:flex;justify-content:space-between;align-items:flex-start;
+      gap:14px;flex-wrap:wrap
+    }
+    .alertBadge{
+      display:inline-flex;align-items:center;gap:7px;background:var(--red-soft);
+      color:var(--red);border:1px solid #f4b3b3;border-radius:999px;
+      padding:6px 10px;font-size:12px;font-weight:800
+    }
+    .alertTitle{margin:8px 0 2px;font-size:19px}
+    .running{
+      background:#81aee9;color:#fff;border:0;border-radius:8px;
+      padding:10px 18px;font-weight:800;min-height:40px;cursor:pointer
+    }
+    .running.ready{background:var(--blue)}
+    .alertMetrics{
+      display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);
+      border-radius:10px;margin-top:14px;overflow:hidden
+    }
+    .alertMetric{padding:12px 14px;border-right:1px solid var(--line);min-width:0}
+    .alertMetric:last-child{border-right:0}
+    .metricLabel{font-size:11px;color:var(--muted)}
+    .metricValue{font-size:13px;font-weight:800;margin-top:4px}
+
+    .quad{
+      display:grid;grid-template-columns:1fr 1.05fr 1.05fr 1.15fr;
+      gap:12px;margin-bottom:14px
+    }
+    .infoCard{
+      background:var(--panel);border:1px solid var(--line);border-radius:12px;
+      padding:14px;min-height:245px;box-shadow:var(--shadow)
+    }
+    .cardTitle{font-size:13px;font-weight:800;margin-bottom:12px}
+    .stateRow{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:8px}
+    .stateRow span:first-child{color:#405b7a}
+    body.dark .stateRow span:first-child{color:#9eb1c9}
+    .stateRow span:last-child{font-weight:700}
+    .statusDot{
+      display:inline-block;width:14px;height:14px;border-radius:50%;
+      background:#dff2e7;color:var(--green);margin-right:6px;text-align:center;
+      line-height:14px;font-size:9px
+    }
+    .smallBadge{
+      display:inline-block;padding:6px 10px;border-radius:8px;
+      font-size:11px;font-weight:700;margin-bottom:10px
+    }
+    .smallBadge.green{background:var(--green-soft);color:var(--green)}
+    .smallBadge.purple{background:var(--purple-soft);color:var(--purple)}
+    .plannerAction{color:var(--blue);font-weight:800;font-size:15px;margin:6px 0 12px}
+    .cardText{color:#314764;font-size:12px;line-height:1.6}
+    body.dark .cardText{color:#c5d3e4}
+    .reasonBox{
+      background:var(--blue-soft);border-radius:8px;padding:12px;
+      color:var(--blue);margin-top:16px;font-size:12px
+    }
+    .placeholder{
+      color:var(--muted);font-size:12px;line-height:1.6;
+      padding:8px 0
+    }
+
+    .evidencePanel{
+      background:var(--panel);border:1px solid var(--line);border-radius:12px;
+      box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden
+    }
+    .evidenceHeader{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:10px;padding:12px 14px 8px
+    }
+    .evidenceHeader strong{font-size:13px}
+    .sufficient{
+      background:var(--blue);color:#fff;border:0;border-radius:7px;
+      padding:7px 12px;font-size:11px;font-weight:800
+    }
+    .sufficient.pending{background:#dfe7f1;color:#66778d}
+    table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
+    thead{background:#5a6e89;color:white}
+    th,td{
+      padding:7px 9px;border-right:1px solid #d7dee8;
+      border-bottom:1px solid #e2e7ef;vertical-align:top;text-align:left
+    }
+    body.dark th,body.dark td{border-color:#2a3f5c}
+    th:last-child,td:last-child{border-right:0}
+    th:nth-child(1),td:nth-child(1){width:36px}
+    th:nth-child(2),td:nth-child(2){width:180px}
+    th:nth-child(4),td:nth-child(4){width:165px}
+    th:nth-child(5),td:nth-child(5){width:150px}
+    .signal{
+      display:inline-block;padding:4px 8px;border-radius:999px;
+      font-weight:700;white-space:nowrap
+    }
+    .sigGreen{background:var(--green-soft);color:var(--green)}
+    .sigRed{background:var(--red-soft);color:var(--red)}
+    .sigOrange{background:var(--orange-soft);color:var(--orange)}
+    .sigPurple{background:var(--purple-soft);color:var(--purple)}
+    .check{color:var(--green);font-weight:900;font-size:13px}
+    .generateWrap{text-align:center;padding:10px;background:var(--panel)}
+    .generateBtn{
+      border:1px solid var(--blue);background:var(--panel);color:var(--blue);
+      border-radius:6px;padding:8px 18px;font-size:11px;font-weight:800;
+      cursor:pointer
+    }
+    .generateBtn:disabled{opacity:.45;cursor:not-allowed}
+
+    .bottomGrid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
+    .reportCard,.reviewCard{
+      background:var(--panel);border:1px solid var(--line);border-radius:12px;
+      box-shadow:var(--shadow);padding:14px
+    }
+    .sectionTitle{font-size:13px;font-weight:800;margin-bottom:10px}
+    .reportGrid{display:grid;grid-template-columns:190px 1fr;gap:16px}
+    .reportSummary{background:var(--soft);border-radius:8px;padding:10px;font-size:11px}
+    .reportSummary .row{margin-bottom:9px}
+    .reportSummary .row b{display:block;margin-top:2px}
+    .reportSummary .danger{color:var(--red)}
+    .findings{font-size:11px;line-height:1.45}
+    .findings ul{margin:6px 0 10px 17px;padding:0}
+    .findings li{margin:3px 0}
+    .downloadBtn{
+      border:1px solid var(--blue);background:var(--panel);color:var(--blue);
+      border-radius:6px;padding:8px 14px;font-size:11px;font-weight:800;cursor:pointer
+    }
+    .reviewButtons{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px
+    }
+    .reviewButtons button{
+      min-height:34px;border-radius:6px;background:var(--panel);
+      font-size:11px;font-weight:800;cursor:pointer
+    }
+    .confirm{border:1px solid #7fcf9f;color:var(--green)}
+    .legit{border:1px solid #efbd78;color:#b77210}
+    .escalate{border:1px solid #ef9a9a;color:var(--red)}
+    textarea{
+      width:100%;min-height:72px;resize:vertical;border:1px solid var(--line);
+      border-radius:7px;padding:10px;color:var(--text);background:var(--panel);outline:none
+    }
+    .pending{margin-top:10px;font-size:11px;color:#55697f}
+    body.dark .pending{color:#9eb1c9}
+    .orangeDot{
+      display:inline-block;width:8px;height:8px;border-radius:50%;
+      background:var(--orange);margin-right:6px
+    }
+    .hidden{display:none!important}
+    .fadeIn{animation:fadeIn .25s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+    @media(max-width:1200px){
+      .alertMetrics{grid-template-columns:repeat(3,1fr)}
+      .alertMetric{border-bottom:1px solid var(--line)}
+      .quad{grid-template-columns:repeat(2,1fr)}
+      .bottomGrid{grid-template-columns:1fr}
+    }
+    @media(max-width:900px){
+      .app{grid-template-columns:1fr}
+      .sidebar{border-right:0;border-bottom:1px solid var(--line)}
+      .quad{grid-template-columns:1fr}
+      .alertMetrics{grid-template-columns:1fr}
+      .reportGrid{grid-template-columns:1fr}
+      .reviewButtons{grid-template-columns:1fr}
+      .evidencePanel{overflow-x:auto}
+      table{min-width:950px}
+    }
+  
+/* Console extensions, retaining the proposal design tokens and layout. */
+body{font-family:Inter,system-ui,Arial,sans-serif;font-size:13px}.app{grid-template-columns:285px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;overflow:auto}.main{max-width:1700px;padding:22px 24px}.brand h1{font-size:30px}.brand h1 em{font-style:normal;color:var(--blue)}.brand p{font-size:12px}.sideCard{box-shadow:none}.sideTitle{color:var(--muted);font-size:10px;letter-spacing:.09em}.topbar h2{font-size:27px}.topControls{align-items:center}.pill{font-size:10px}.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:0 0 18px}.tabs button{border:0;background:transparent;color:var(--muted);padding:10px 3px 12px;font-size:13px;font-weight:700;cursor:pointer}.tabs button.active{color:var(--blue);border-bottom:2px solid var(--blue)}
+label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:10px 0 5px}select{width:100%;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px 8px;font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.primary,.secondary{border:1px solid var(--blue);background:var(--blue);color:white;border-radius:7px;font-size:12px;font-weight:750;padding:10px 13px;min-height:37px}.secondary{background:var(--panel);color:var(--blue)}.wide{width:100%;margin-top:12px}.buttonRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.muted{color:var(--muted)}.mono{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.micro{font-size:11px;line-height:1.5}.alertMetrics{grid-template-columns:repeat(4,1fr)}.alertMetric:nth-child(-n+4){border-bottom:1px solid var(--line)}.alertMetric:nth-child(4){border-right:0}.stat b{color:var(--text)}.metricValue{overflow-wrap:anywhere}.quad{grid-template-columns:1fr 1.25fr 1fr;align-items:stretch}.infoCard{min-height:275px;min-width:0}.cardTitle{display:flex;justify-content:space-between;gap:8px}.smallBadge{margin-bottom:7px}.stateRow{line-height:1.45;align-items:flex-start}.stateRow span:last-child{text-align:right;overflow-wrap:anywhere}.plannerAction{font-size:20px;line-height:1.25;letter-spacing:-.3px}.rankRow{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;margin:9px 0;font-size:11px}.rankRow b{text-align:right;font-variant-numeric:tabular-nums}.rankTrack{height:5px;background:var(--line);border-radius:9px;grid-column:1/-1;overflow:hidden}.rankTrack i{display:block;height:100%;background:var(--blue);border-radius:9px}.lineList{padding-left:17px;margin:8px 0;line-height:1.5}.lineList li{margin:6px 0}.good{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}.note{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.5;margin:10px 0}.note strong{color:var(--text)}.notice{margin:0 0 14px;padding:10px 13px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:var(--panel);font-size:11px}.error{color:var(--red);border-color:var(--red);background:var(--red-soft)}.tableWrap{overflow:auto;max-height:440px}.tableWrap table{table-layout:auto;min-width:650px}.tableWrap th,.tableWrap td{width:auto;min-width:65px;padding:9px 10px;overflow-wrap:anywhere;border-right:0;font-size:11px}.tableWrap th{position:sticky;top:0;background:var(--soft);color:var(--muted);z-index:1;font-weight:700}.tableWrap td{max-width:420px}.tableWrap tr:hover td{background:var(--soft)}.evidenceHeader{padding:14px 16px;flex-wrap:wrap}.evidenceHeader strong{font-size:14px}.splitGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}.splitGrid>section{min-width:0}details{border-top:1px solid var(--line);padding:11px 0;font-size:12px}summary{cursor:pointer;font-weight:650;color:var(--text)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;font-size:11px;line-height:1.6;background:var(--soft);padding:12px;border:1px solid var(--line);border-radius:7px}.ring{background:var(--blue-soft);border:1px solid var(--line);width:64px;height:64px}.ring strong{color:var(--blue)}.ring::after{inset:5px}.timelineStep:not(:last-child)::after{height:calc(100% - 24px)}.timelineStep .label{overflow-wrap:anywhere}.timelineStep .label small{color:var(--muted);font-size:10px}.empty{padding:24px;text-align:center;color:var(--muted)}.metricGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.stat{border:1px solid var(--line);background:var(--panel);padding:15px;border-radius:10px}.stat b{display:block;font-size:25px;letter-spacing:-.5px;margin:6px 0}.stat span{font-size:11px;color:var(--muted)}.selectedRow{background:var(--blue-soft)}.splitBar{display:flex;height:10px;overflow:hidden;border-radius:5px;background:var(--line);margin:12px 0}.splitBar i:nth-child(1){background:var(--blue)}.splitBar i:nth-child(2){background:var(--purple)}.splitBar i:nth-child(3){background:var(--green)}.methodText{max-width:900px;font-size:13px;line-height:1.7}.methodText h3{margin:22px 0 6px}.methodText p{color:var(--muted)}.perfBar{height:7px;background:var(--line);margin-top:5px;border-radius:5px;overflow:hidden;min-width:70px}.perfBar i{display:block;height:100%;background:var(--blue)}.alertTitle{text-transform:none}.actionControl{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:end}.statusLine{font-size:11px;color:var(--muted);margin-top:9px}.footer{font-size:11px;color:var(--muted);margin:20px 0 4px}.sub{line-height:1.5}.selectedTag{font-size:10px;color:var(--blue);font-weight:800}.num{font-variant-numeric:tabular-nums}.resultTitle{font-size:17px;font-weight:800;margin:5px 0 10px}.scrollList{max-height:190px;overflow:auto}.sideStat b{overflow-wrap:anywhere}.reportCard{margin-bottom:14px}.mode button{font-size:11px}.loading{opacity:.68}.brand p{letter-spacing:.02em}.terminalTitle{font-size:20px;letter-spacing:-.3px;margin:4px 0 8px}.compact{padding:8px 12px}.disabledStatus{color:var(--muted)}
+@media(max-width:1180px){.app{grid-template-columns:245px minmax(0,1fr)}.quad{grid-template-columns:1fr 1fr}.quad>section:last-child{grid-column:1/-1;min-height:0}.metricGrid{grid-template-columns:repeat(2,1fr)}.alertMetrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:850px){.app{display:block}.sidebar{position:static;height:auto}.main{padding:16px}.quad,.splitGrid{grid-template-columns:1fr}.quad>section:last-child{grid-column:auto}.metricGrid{grid-template-columns:repeat(2,1fr)}.alertMetrics{grid-template-columns:repeat(2,1fr)}.actionControl{grid-template-columns:1fr}.topbar h2{font-size:23px}.sideCard.timelineCard{max-height:260px;overflow:auto}}
+</style></head><body><div class="app"><aside class="sidebar"><div class="brand"><h1>CyFin<em>X</em></h1><p>ML Investigation Console</p></div>
+<div class="sideCard"><div class="sideTitle">Investigation setup</div><label for="family">Planner family</label><select id="family"><option value="v2">Outcome driven · v2</option><option value="v1">Rule imitation · v1</option></select><label for="model">Algorithm</label><select id="model"></select><label for="partition">Case partition</label><select id="partition"><option value="test">Held out test cases</option><option value="validation">Validation cases</option><option value="train">Training cases</option><option value="all">All cases</option></select><label for="caseId">Investigation case</label><select id="caseId"></select><details style="margin-top:13px"><summary>Tool failure simulation</summary><label for="failureAction">Evidence action</label><select id="failureAction"></select><label for="failureType">Failure type</label><select id="failureType"><option value="transient">Transient (first attempt)</option><option value="persistent">Persistent (both attempts)</option></select><p class="micro muted">Optional controlled test of retry and escalation. Does not modify the source dataset.</p></details><button id="start" class="primary wide" disabled>Start investigation</button><div id="setupStatus" class="statusLine">Connecting to local planner...</div></div>
+<div class="sideCard timelineCard"><div class="sideTitle">Live investigation path</div><div id="timeline" class="micro muted">No case initialized.</div></div>
+<div class="sideCard"><div class="progressWrap"><div class="ring"><strong id="queryCount">0</strong></div><div><div class="sideStat">Evidence queries<b id="queryLabel">0 executed</b></div><div class="sideStat">Unique source records<b id="recordCount">0</b></div></div></div><div class="micro muted" style="margin-top:10px">Counts reflect the actual session, not estimated completion.</div></div><div class="sideCard"><div class="sideTitle">Case summary</div><div id="sideSummary" class="micro muted">Select a case to begin.</div></div></aside>
+<main class="main"><header class="topbar"><div><h2>Fraud Investigation Planner</h2><div class="sub">Standalone ML module · live predictions and operational evidence</div></div><div class="topControls"><span id="connection" class="pill blue">Connecting</span><span class="pill green">ML planner</span><div class="mode"><button id="light" class="active">Light</button><button id="dark">Dark</button></div></div></header><nav class="tabs"><button data-tab="investigation" class="active">Investigation</button><button data-tab="performance">Model performance</button><button data-tab="method">Method &amp; provenance</button></nav><div id="notice" class="notice" role="status">Loading cases and saved evaluation reports...</div>
+<div id="investigation" class="page"><section class="panel"><div class="alertHeader"><div><span id="alertBadge" class="alertBadge">Awaiting case</span><h3 id="alertTitle" class="alertTitle">Initialize an investigation</h3><div id="alertSub" class="sub">Select a case and model in the left panel.</div></div><div class="buttonRow"><button id="reset" class="secondary" disabled>Reset case</button><button id="auto" class="primary" disabled>Auto run to completion</button></div></div><div class="alertMetrics" id="intakeMetrics"><div class="alertMetric"><div class="metricLabel">Case ID</div><div class="metricValue">—</div></div><div class="alertMetric"><div class="metricLabel">Partition</div><div class="metricValue">—</div></div><div class="alertMetric"><div class="metricLabel">Priority</div><div class="metricValue">—</div></div><div class="alertMetric"><div class="metricLabel">Case opened</div><div class="metricValue">—</div></div></div></section>
+<section class="panel"><div class="alertHeader"><div><div class="sectionTitle">Investigation controls</div><div class="micro muted">The local test harness executes the selected eligible action. FAA will own this responsibility after integration.</div></div></div><div class="actionControl"><div><label for="action">Eligible action (defaults to model recommendation)</label><select id="action" disabled></select></div><button id="predict" class="secondary" disabled>Run ML planner</button><button id="execute" class="primary" disabled>Execute selected action</button></div></section>
+<div class="quad"><section class="infoCard"><div class="cardTitle">Current case state <span id="stateTag" class="muted micro">Idle</span></div><div id="caseState" class="placeholder">Only intake is available at initialization. Evidence appears as actions execute.</div></section><section class="infoCard"><div class="cardTitle">ML planner <span class="selectedTag" id="modelTag">XGBoost</span></div><div id="recommendation" class="placeholder">Run the trained model after starting a case.</div></section><section class="infoCard"><div class="cardTitle">Action safety &amp; compliance</div><div id="compliance" class="placeholder">Mandatory checks and permitted actions will appear here.</div><details id="maskDetails"><summary>Masked actions</summary><div id="masked" class="micro muted">Run a prediction first.</div></details></section></div>
+
+<section class="evidencePanel"><div class="evidenceHeader"><strong>Collected evidence</strong><span class="micro muted" id="evidenceLabel">0 queries</span></div><div class="tableWrap"><table><thead><tr><th>Step</th><th>Evidence action</th><th>Scope</th><th>Result</th><th>Rows</th><th>New records</th></tr></thead><tbody id="evidenceBody"><tr><td colspan="6" class="empty">No evidence retrieved yet.</td></tr></tbody></table></div></section>
+<div class="splitGrid"><section class="panel"><div class="sectionTitle">Latest evidence result</div><div id="latest" class="placeholder">Execute an action to retrieve records.</div><details id="historyDetails"><summary>Evidence payload history</summary><div id="history" class="micro muted">No payloads collected.</div></details></section><section class="panel"><div class="sectionTitle">Current findings &amp; open questions</div><div id="findings" class="placeholder">No evidence analyzed by the test harness yet.</div></section></div>
+<section class="panel"><div class="sectionTitle">Decision log</div><div class="tableWrap"><table><thead><tr><th>Step</th><th>Action</th><th>Selection source</th><th>Model score</th><th>Prediction (ms)</th><th>Execution (ms)</th><th>Result</th></tr></thead><tbody id="decisionBody"><tr><td colspan="7" class="empty">No actions executed.</td></tr></tbody></table></div></section>
+<section class="panel hidden" id="terminal"><div class="sectionTitle">Planner handoff</div><div id="terminalContent"></div><div class="buttonRow" style="margin-top:12px"><button class="secondary" id="download">Download investigation trace</button><button class="secondary" id="export">Download unverified PFIM record</button></div><p class="micro muted">The exported record is not analyst verified. Held out cases are marked for exclusion from future memory.</p></section>
+<div class="footer">FYP 1 · Standalone module. No FAA LLM or persistent memory is running in this console.</div></div>
+<div id="performance" class="page hidden"><div id="perfContent" class="placeholder">Loading evaluation reports...</div></div>
+<div id="method" class="page hidden"><section class="panel methodText"><div class="sectionTitle">How this module works</div><h3>Training before deployment</h3><p>Version 1 learns a documented reference policy. Version 2 uses an outcome oracle, synthetic training outcomes, an offline decision model and compliance rules to construct efficient evidence paths, then incorporates states encountered during model rollouts (DAgger). Labels are provisional, not analyst approved.</p><h3>Runtime responsibilities</h3><p>The saved ML model scores the 14 action IDs, and a deterministic eligibility and compliance mask filters them. The standalone harness retrieves actual synthetic records and updates the state. In the final architecture the FAA owns retrieval, analysis, state and conclusions. No fraud verdict or ground truth is supplied to this runtime.</p><h3>Evaluation boundaries</h3><p>150 training, 30 validation and 30 test cases are grouped to prevent related cases crossing partitions. The final models may be refitted on train and validation after selection. Outcome driven metrics use offline stand in decision models, not real FAA outcomes; correct resolution includes mandatory human review. The original report documents limitations including unfamiliar scenario performance and synthetic data.</p><details><summary>Full project report (original REPORT.md)</summary><pre id="methodReport">Loading...</pre></details></section></div>
+</main></div><script>
+'use strict';
+const $=id=>document.getElementById(id);let meta=null,reports=null,S=null,busy=false;
+const names={logistic_regression:'Logistic Regression',random_forest:'Random Forest',xgboost:'XGBoost',lightgbm:'LightGBM'};
+const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const human=v=>String(v??'unknown').replace(/_/g,' ').toLowerCase().replace(/^./,c=>c.toUpperCase());const fmt=(v,n=2)=>v==null?'—':Number(v).toFixed(n);const pct=v=>v==null?'—':(100*v).toFixed(1)+'%';
+const val=v=>typeof v==='object'&&v!==null?JSON.stringify(v):v??'—';const row=(k,v)=>`<div class="stateRow"><span>${esc(k)}</span><span>${esc(val(v))}</span></div>`;const list=a=>a?.length?`<ul class="lineList">${a.map(v=>`<li>${esc(val(v))}</li>`).join('')}</ul>`:'<div class="micro muted">None recorded.</div>';
+const options=(el,items,value)=>{el.innerHTML=items.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');if(value!=null)el.value=value;};
+async function request(path,data){const r=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||r.statusText);return j;}
+function notice(text,error=false){$('notice').textContent=text;$('notice').classList.toggle('error',error);}
+function controls(){const active=!!S?.active,ready=!!meta;['family','model','partition','caseId','failureAction','failureType'].forEach(id=>$(id).disabled=busy||!ready);$('start').disabled=busy||!ready||!$('caseId').value;$('reset').disabled=busy||!S;$('auto').disabled=busy||!active;$('predict').disabled=busy||!active;$('execute').disabled=busy||!active||!S?.eligible.length;$('action').disabled=busy||!active||!S?.eligible.length;}
+function resetSelection(){S=null;render();notice('Configuration changed. Start a fresh investigation to apply the selection.');$('setupStatus').textContent='Ready to initialize';}
+function cases(){const p=$('partition').value;options($('caseId'),meta.cases.filter(c=>p==='all'||c.partition===p).map(c=>[c.id,c.id+' · '+human(c.type)]));}
+function models(){const selected=meta.selected[$('family').value];options($('model'),meta.models.map(m=>[m,names[m]+(m===selected?' (selected)':'')]),selected);}
+async function operation(op){if(busy)return;busy=true;controls();notice(op==='start'?'Initializing selected case and model...':op==='predict'?'Running saved model on current case state...':op==='execute'?'Executing evidence action...':'Running model and evidence checks...');try{const p=op==='start'?{case_id:$('caseId').value,family:$('family').value,model:$('model').value,failure_action:$('failureAction').value,failure_type:$('failureType').value}:{session_id:S.session_id,action:$('action').value};S=await request('/api/'+op,p);render();notice(S.active?'Live local session · predictions use the saved trained model; evidence uses actual dataset records.':'Planner stopped. No fraud verdict has been generated.');}catch(e){notice(e.message,true);}finally{busy=false;controls();}}
+function metric(k,v){return `<div class="alertMetric"><div class="metricLabel">${esc(k)}</div><div class="metricValue">${esc(v)}</div></div>`;}
+function timelineItem(i,label,sub,status){return `<div class="timelineStep visible ${status}"><div class="circle">${esc(i)}</div><div class="label">${esc(label)}<br><small>${esc(sub)}</small></div></div>`;}
+function genericTable(records){if(!records?.length)return '<div class="micro muted">No records in this response.</div>';let keys=[...new Set(records.flatMap(r=>Object.keys(r)))];return `<div class="tableWrap"><table><thead><tr>${keys.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${records.map(r=>`<tr>${keys.map(k=>`<td>${esc(val(r[k]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+function render(){if(!S){['caseState','recommendation','compliance','latest','findings'].forEach(k=>$(k).classList.add('placeholder'));$('timeline').textContent='No case initialized.';$('queryCount').textContent='0';$('queryLabel').textContent='0 executed';$('recordCount').textContent='0';$('sideSummary').textContent='Select a case to begin.';$('alertBadge').textContent='Awaiting case';$('alertTitle').textContent='Initialize an investigation';$('alertSub').textContent='Select a case and model in the left panel.';$('intakeMetrics').innerHTML=['Case ID','Partition','Priority','Case opened'].map(k=>metric(k,'—')).join('');$('stateTag').textContent='Idle';$('caseState').textContent='Only intake is available at initialization.';$('modelTag').textContent=names[$('model').value]||'XGBoost';$('recommendation').textContent='Run the trained model after starting a case.';$('compliance').textContent='Mandatory checks and permitted actions will appear here.';$('masked').textContent='Run a prediction first.';$('evidenceLabel').textContent='0 queries';$('evidenceBody').innerHTML='<tr><td colspan="6" class="empty">No evidence retrieved yet.</td></tr>';$('latest').textContent='Execute an action to retrieve records.';$('history').textContent='No payloads collected.';$('findings').textContent='No evidence retrieved yet.';$('decisionBody').innerHTML='<tr><td colspan="7" class="empty">No actions executed.</td></tr>';$('terminal').classList.add('hidden');options($('action'),[]);controls();return;}
+['caseState','recommendation','compliance','latest','findings'].forEach(k=>$(k).classList.remove('placeholder'));const i=S.intake,r=S.recommendation,c=S.compliance,n=S.queries.length;$('setupStatus').textContent=S.case_id+' · '+names[S.model];$('alertBadge').textContent=S.active?'Active case':human(S.status);$('alertTitle').textContent=human(i.alert_type||i.complaint_type||S.source);$('alertSub').textContent=`${human(S.source)} · ${i.alert_id||i.complaint_id||S.case_id} · ${S.model_version}`;
+$('intakeMetrics').innerHTML=[['Case ID',S.case_id],['Partition',human(S.partition)],['Priority',i.case_priority],['Case opened',i.case_created_timestamp],['Customer',S.customer_id],['Transaction',S.transaction_id],['Intake source',i.alert_source||S.source],['Criticality',i.criticality_level||'Not supplied']].map(([k,v])=>metric(k,v)).join('');$('queryCount').textContent=n;$('queryLabel').textContent=n+' executed';$('recordCount').textContent=S.record_count;$('sideSummary').innerHTML=row('Case ID',S.case_id)+row('Status',human(S.status))+row('Partition',human(S.partition))+row('Algorithm',names[S.model]);
+$('timeline').innerHTML=timelineItem('✓','Intake initialized',S.case_id,'done')+S.log.map(q=>timelineItem(q.step,human(q.action),human(q.status)+(q.status==='workflow'?'':` · ${q.records} rows`),'done')).join('')+(S.active?timelineItem(S.log.length+1,r?.recommended_action?human(r.recommended_action):'Awaiting next prediction',r?human(r.selection_type):'Current case state','active'):'');
+$('stateTag').textContent=human(S.status);$('caseState').innerHTML=row('Completed checks',S.completed.length)+row('Failed checks',S.failed.length)+row('Features extracted',S.feature_count)+row('Eligible actions',S.eligible.length)+row('Retry available',S.retries.length)+row('Wider scope available',S.followups.length)+`<details><summary>Intake facts</summary><pre>${esc(JSON.stringify(i,null,2))}</pre></details><details><summary>Completed and failed actions</summary>${list([...S.completed.map(human),...S.failed.map(a=>human(a)+' (failed)')])}</details><details><summary>Extracted feature values (${S.feature_count})</summary><pre>${esc(JSON.stringify(S.features,null,2))}</pre></details>`;
+$('modelTag').textContent=names[S.model];if(r){const ranked=r.ranked_actions||[];$('recommendation').innerHTML=`<span class="smallBadge ${r.selection_type==='model'?'green':'purple'}">${esc(human(r.selection_type))}</span><div class="plannerAction">${esc(human(r.recommended_action))}</div>${row('Prediction latency',fmt(r.latency_ms,3)+' ms')}${row('Model score',pct(r.model_score))}${r.reason?`<div class="note">${esc(r.reason)}</div>`:''}${r.raw_top_was_masked?`<div class="note">Raw top choice blocked: ${esc(human(r.raw_model_top_action))}</div>`:''}<div class="micro muted">Ranked eligible actions · raw model scores, not fraud probability</div>${ranked.slice(0,3).map(a=>`<div class="rankRow"><span>${esc(human(a.action_id))}</span><b>${pct(a.score)}</b><div class="rankTrack"><i style="width:${Math.max(0,Math.min(100,a.score*100))}%"></i></div></div>`).join('')}<details><summary>All ranked eligible actions (${ranked.length})</summary>${list(ranked.map(a=>human(a.action_id)+' · '+pct(a.score)))}</details>`;$('masked').innerHTML=list(Object.entries(r.masked_actions||{}).map(([a,why])=>human(a)+': '+why));}else{$('recommendation').innerHTML=S.active?'<div class="placeholder">Case state ready. Run the model to calculate the next recommendation.</div>':'<div class="plannerAction">Investigation stopped</div><div class="micro muted">See the planner handoff below.</div>';$('masked').textContent='Run a prediction to see mask reasons.';}
+$('compliance').innerHTML=`<span class="smallBadge ${c.report_allowed?'green':'purple'}">${c.report_allowed?'Report gate open':'Report gate blocked'}</span><div class="micro muted">Mandatory evidence groups</div>${(c.mandatory_groups||[]).map(g=>`<div class="stateRow"><span>${esc(g.map(human).join(' or '))}</span><span class="${g.some(a=>S.completed.includes(a))?'good':'warn'}">${g.some(a=>S.completed.includes(a))?'Done':'Pending'}</span></div>`).join('')}${c.must_escalate?'<div class="note bad"><strong>Mandatory escalation condition</strong></div>':''}${c.escalation_flags?.length?list(c.escalation_flags.map(human)):''}${c.unsatisfiable_groups?.length?`<div class="micro bad">Unavailable required evidence: ${esc(c.unsatisfiable_groups.map(g=>g.map(human).join(' / ')).join('; '))}</div>`:''}<div class="note">${S.eligible.length} eligible actions. A report recommendation is not a fraud verdict.</div>`;
+options($('action'),S.eligible.map(a=>[a,human(a)]),r?.recommended_action&&S.eligible.includes(r.recommended_action)?r.recommended_action:S.eligible[0]);$('evidenceLabel').textContent=`${n} queries · ${S.record_count} unique source records`;$('evidenceBody').innerHTML=n?S.queries.map(q=>`<tr><td>${esc(q.step)}</td><td><b>${esc(human(q.action))}</b>${q.is_retry?' <span class="muted">retry</span>':''}${q.is_followup?' <span class="muted">follow up</span>':''}</td><td>${esc(q.scope)}</td><td class="${['success','no_records'].includes(q.execution_status)?'good':'bad'}">${esc(human(q.execution_status))}</td><td>${esc(q.returned_record_count)}</td><td>${esc(q.new_record_count)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No evidence retrieved yet.</td></tr>';
+const l=S.last_result;$('latest').innerHTML=l?`<div class="resultTitle">${esc(human(l.action))}</div>${row('Execution',human(l.execution_status))}${l.execution_status==='workflow'?'':row('Records returned',l.returned_record_count)+row('Requested scope',l.requested_scope)+row('Applied scope',l.applied_scope)+row('Window start',l.window_start)+row('Window end',l.window_end)+list(l.findings)+`<details><summary>Returned raw records (${l.records?.length||0} displayed)</summary>${genericTable(l.records)}</details><details><summary>Source record IDs</summary><pre>${esc(JSON.stringify(l.source_record_ids||[],null,2))}</pre></details>`}`:'<div class="placeholder">Execute an action to retrieve records.</div>';
+$('history').innerHTML=S.results.filter(x=>x.execution_status!=='workflow').map((x,j)=>`<details><summary>${j+1}. ${esc(human(x.action))} · ${esc(human(x.execution_status))}</summary>${row('Requested scope',x.requested_scope)}${row('Applied scope',x.applied_scope)}${row('Window end',x.window_end)}${list(x.findings)}${genericTable(x.records)}<pre>${esc(JSON.stringify(x.source_record_ids||[],null,2))}</pre></details>`).join('')||'No payloads collected.';
+$('findings').innerHTML='<b>Factual findings</b><div class="scrollList">'+list(S.findings)+'</div><details open><summary>Open investigative questions</summary>'+list(S.questions)+'</details>';
+$('decisionBody').innerHTML=S.log.length?S.log.map(q=>`<tr><td>${q.step}</td><td>${esc(human(q.action))}</td><td>${esc(human(q.selection))}</td><td>${pct(q.model_score)}</td><td>${fmt(q.latency_ms,3)}</td><td>${fmt(q.execution_ms,3)}</td><td>${esc(human(q.status))}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No actions executed.</td></tr>';
+$('terminal').classList.toggle('hidden',S.active);if(!S.active){const review=S.status==='awaiting_human_review';$('terminalContent').innerHTML=`<div class="terminalTitle ${review?'warn':'good'}">${review?'Human review recommended':'Ready for FAA reporting'}</div><p class="micro muted">${review?'The planner recommends escalation instead of issuing a fraud conclusion.':'The planner recommends report generation. The FAA must interpret the evidence and determine the conclusion.'}</p>${row('Evidence queries · selected ML model',n)}${row('Evidence queries · original rule policy',S.baseline?.queries)}${row('Difference in queries',S.baseline?n-S.baseline.queries:'—')}${row('Baseline terminal action',human(S.baseline?.terminal))}`;}controls();}
+function performance(){if(!reports)return;const f=$('family').value,r=reports[f],v2=f==='v2',selected=meta.selected[f];const stat=(k,v,sub)=>`<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b><span>${esc(sub)}</span></div>`;let html=`<div class="metricGrid">${stat('Training cases',meta.counts.train,'Original fitting partition')}${stat('Validation cases',meta.counts.validation,'Model selection')}${stat('Held out cases',meta.counts.test,'Not used in fitting')}${stat('Selected algorithm',names[selected],v2?'Outcome driven v2':'Rule imitation v1')}</div><section class="panel"><div class="sectionTitle">Grouped dataset split</div><div class="splitBar">${['train','validation','test'].map(k=>`<i style="flex:${meta.counts[k]}"></i>`).join('')}</div><div class="micro muted">${meta.counts.train} train · ${meta.counts.validation} validation · ${meta.counts.test} test. Case groups, not individual decision rows. Final refit may include validation cases.</div></section><section class="panel"><div class="sectionTitle">${v2?'Outcome driven model comparison':'Rule imitation model comparison'}</div><div class="note">${esc(r.evaluation_note)}</div>`;
+function table(header,rows){return `<div class="tableWrap"><table><thead><tr>${header.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(([key,...cells])=>`<tr class="${key===selected?'selectedRow':''}"><td><b>${esc(names[key]||key)}</b>${key===selected?' <span class="selectedTag">Selected</span>':''}</td>${cells.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+if(v2){html+=table(['Model','Top 1 oracle agreement','Macro F1','Correct simulated resolution','Correct reports','Mandatory review','Wrong conclusions','Mean queries','Mean prediction ms'],meta.models.map(k=>{const a=r.test_oracle_label_agreement[k],b=r.test_closed_loop[k].all;return [k,pct(a.top1_accuracy),fmt(a.macro_f1,3),pct(b.correct_resolution_rate),pct(b.report_correct_rate),pct(b.mandatory_escalation_rate),pct(b.wrong_conclusion_rate),fmt(b.mean_evidence_queries),fmt(r.latency[k].full_recommend_ms_mean,3)];}));html+='<div class="note">30 distinct test cases × 3 tool failure conditions = 90 simulated runs. Correct resolution includes mandatory escalation. Scores are not FAA fraud accuracy.</div></section><section class="panel"><div class="sectionTitle">Evidence query efficiency · saved evaluation</div>'+Object.entries(r.test_closed_loop).filter(([k])=>k===selected||k.startsWith('baseline:')).map(([k,v])=>`<div class="rankRow"><span>${esc(names[k]||k)}</span><b>${fmt(v.all.mean_evidence_queries)}</b><div class="rankTrack"><i style="width:${Math.min(100,v.all.mean_evidence_queries*10)}%"></i></div></div>`).join('')+'</section><section class="panel"><div class="sectionTitle">Validation &amp; robustness</div>';for(const cond of ['no_failure','transient_failure','persistent_failure'])html+=`<details><summary>${esc(human(cond))} (30 cases)</summary>${table(['Model','Correct resolution','Wrong conclusions','Mandatory review','Mean queries','Compliance violations'],meta.models.map(k=>{let b=r.test_closed_loop[k][cond];return [k,pct(b.correct_resolution_rate),pct(b.wrong_conclusion_rate),pct(b.mandatory_escalation_rate),fmt(b.mean_evidence_queries),b.compliance_violations];}))}</details>`;html+=`<details><summary>Validation model selection</summary>${table(['Model','Correct resolution','Wrong conclusions','Mean queries'],meta.models.map(k=>{let b=r.validation_closed_loop[k];return [k,pct(b.correct_resolution_rate),pct(b.wrong_conclusion_rate),fmt(b.mean_evidence_queries)];}))}</details><details><summary>Independent simulated evaluator</summary>${table(['Model','Correct resolution','Wrong conclusions','Mean queries'],meta.models.map(k=>{let b=r.test_closed_loop_independent_evaluator[k];return [k,pct(b.correct_resolution_rate),pct(b.wrong_conclusion_rate),fmt(b.mean_evidence_queries)];}))}</details><details><summary>Unseen scenario family experiment · saved results</summary><pre>${esc(JSON.stringify(r.loso,null,2))}</pre></details><div class="micro muted">${esc(r.selection.rule)}</div></section>`;
+}else{html+=table(['Model','Top 1 policy agreement','Top 3','Macro F1','Raw invalid action rate'],meta.models.map(k=>{let b=r.test_results[k];return [k,pct(b.top1_accuracy),pct(b.top3_accuracy),fmt(b.macro_f1,3),pct(b.raw_invalid_recommendation_rate)];}))+'</section><section class="panel"><div class="sectionTitle">Sequential rollout results</div>'+table(['Model','Mean evidence steps','Reference evidence recall','Exact path agreement'],meta.models.map(k=>{let b=r.rollouts_test_summary[k];return [k,fmt(b.mean_evidence_steps),pct(b.reference_evidence_recall),pct(b.exact_path_match_with_reference)];}))+'</section>';}
+html+='<div class="footer">Results are read from the original saved evaluation JSON files. This tab does not retrain or rerun experiments.</div>';$('perfContent').classList.remove('placeholder');$('perfContent').innerHTML=html;}
+function download(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+$('start').onclick=()=>operation('start');$('reset').onclick=()=>operation('start');$('predict').onclick=()=>operation('predict');$('execute').onclick=()=>operation('execute');$('auto').onclick=()=>operation('auto');$('download').onclick=()=>download(S,S.case_id+'_investigation_trace.json');$('export').onclick=()=>download(S.export,S.case_id+'_unverified_PFIM.json');
+$('family').onchange=()=>{models();resetSelection();performance();};$('model').onchange=resetSelection;$('partition').onchange=()=>{cases();resetSelection();};['caseId','failureAction','failureType'].forEach(k=>$(k).onchange=resetSelection);['light','dark'].forEach(k=>$(k).onclick=()=>{document.body.classList.toggle('dark',k==='dark');$('light').classList.toggle('active',k==='light');$('dark').classList.toggle('active',k==='dark');});document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));});
+(async()=>{try{meta=await request('/api/meta');models();cases();options($('failureAction'),[['','None'],...meta.evidence_actions.map(a=>[a,human(a)])]);$('connection').textContent='Local backend connected';$('connection').className='pill green';$('setupStatus').textContent='Ready · '+meta.cases.length+' cases available';notice('Ready. Select an unseen test case to demonstrate the trained planner.');controls();reports=await request('/api/reports');performance();const m=await request('/api/method');$('methodReport').textContent=m.report;}catch(e){notice('Unable to load console: '+e.message,true);$('connection').textContent='Backend unavailable';$('setupStatus').textContent='Start Python server first.';}})();
+</script></body></html>

@@ -1,0 +1,1240 @@
+{
+  "label_source": "PROVISIONAL rule-generated reference labels (rule_policy_v1) - NOT analyst approved",
+  "evaluation_note": "All accuracy figures measure AGREEMENT WITH A GENERATED REFERENCE POLICY (rule_policy_v1), not verified investigation correctness. No independently reviewed benchmark exists yet.",
+  "data": {
+    "train_examples": 2285,
+    "validation_examples": 452,
+    "test_examples": 475,
+    "train_cases": 150,
+    "validation_cases": 30,
+    "test_cases": 30,
+    "feature_count_extracted": 118,
+    "feature_count_model_input_before_encoding": 117
+  },
+  "leakage_checks": {
+    "train_val_case_overlap": [],
+    "train_test_case_overlap": [],
+    "val_test_case_overlap": [],
+    "forbidden_feature_names_present": [],
+    "ground_truth_columns_in_features": [],
+    "excluded_from_model_input": [
+      "step_count"
+    ],
+    "future_evidence_check": "passed (load_examples asserts evidence keys subset of completed actions)",
+    "anchor_time_check": "passed in generate_trajectories.validate_record (no evidence window beyond case creation)",
+    "preprocessing_fit_on": "training partition only (refit on train+validation only after model selection)",
+    "single_feature_val_accuracy_top12": {
+      "open_question_count": 0.3938,
+      "completed_action_count": 0.3894,
+      "transaction_type": 0.2898,
+      "transaction_channel": 0.2898,
+      "transaction_has_agent": 0.2898,
+      "evidence_records_observed": 0.2898,
+      "txn_minutes_before_case": 0.2743,
+      "txn_has_beneficiary": 0.2721,
+      "authentication_attempt_count": 0.2588,
+      "auth_event_count": 0.2588,
+      "transaction_amount": 0.2566,
+      "transaction_status": 0.2522
+    },
+    "max_single_feature_val_accuracy": 0.3938,
+    "shuffled_label_rf_val_top1": 0.1527,
+    "shuffled_label_rf_val_macro_f1": 0.1397
+  },
+  "baselines_validation": {
+    "majority_class": {
+      "label": "majority_class",
+      "n_examples": 452,
+      "n_cases": 30,
+      "top1_accuracy": 0.3805,
+      "top3_accuracy": 0.6372,
+      "acceptable_action_accuracy": 0.4381,
+      "macro_precision": 0.1566,
+      "macro_recall": 0.239,
+      "macro_f1": 0.1687,
+      "raw_invalid_recommendation_rate": 0.5177,
+      "raw_redundant_recommendation_rate": 0.5177,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.0001,
+      "single_state_latency_ms_mean": 0.002,
+      "single_state_latency_ms_p95": 0.002,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 0.5,
+        "BENIGN_BIOMETRIC_RETRY": 0.4,
+        "BENIGN_LARGE_CASHOUT": 0.25,
+        "BENIGN_MPIN_RETRIES": 0.6154,
+        "BENIGN_NEW_BENEFICIARY": 0.4375,
+        "BENIGN_NEW_DEVICE": 0.6429,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 0.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.3889,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 0.5294,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 0.2667,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.0,
+        "SCO_LARGE": 0.2353,
+        "SE_NEW_BENEFICIARY": 0.4583,
+        "UT_NEW_BENEFICIARY": 0.5143
+      },
+      "top1_by_variant": {
+        "main": 0.3756,
+        "tool_failure": 0.3849
+      }
+    },
+    "catalogue_order_rule (iteration2 planner)": {
+      "label": "catalogue_order_rule (iteration2 planner)",
+      "n_examples": 452,
+      "n_cases": 30,
+      "top1_accuracy": 0.3186,
+      "top3_accuracy": 0.5642,
+      "acceptable_action_accuracy": 0.3673,
+      "macro_precision": 0.1612,
+      "macro_recall": 0.1834,
+      "macro_f1": 0.1275,
+      "raw_invalid_recommendation_rate": 0.7478,
+      "raw_redundant_recommendation_rate": 0.7478,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.0001,
+      "single_state_latency_ms_mean": 0.002,
+      "single_state_latency_ms_p95": 0.002,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 0.25,
+        "BENIGN_BIOMETRIC_RETRY": 0.2667,
+        "BENIGN_LARGE_CASHOUT": 0.5,
+        "BENIGN_MPIN_RETRIES": 0.3077,
+        "BENIGN_NEW_BENEFICIARY": 0.375,
+        "BENIGN_NEW_DEVICE": 0.2857,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 0.1818,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.2222,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 0.2353,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 0.3333,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.1818,
+        "SCO_LARGE": 0.5294,
+        "SE_NEW_BENEFICIARY": 0.375,
+        "UT_NEW_BENEFICIARY": 0.3429
+      },
+      "top1_by_variant": {
+        "main": 0.3286,
+        "tool_failure": 0.3096
+      }
+    },
+    "intake_x_step_lookup": {
+      "label": "intake_x_step_lookup",
+      "n_examples": 452,
+      "n_cases": 30,
+      "top1_accuracy": 0.7854,
+      "top3_accuracy": 0.9779,
+      "acceptable_action_accuracy": 0.8363,
+      "macro_precision": 0.8143,
+      "macro_recall": 0.7503,
+      "macro_f1": 0.7599,
+      "raw_invalid_recommendation_rate": 0.0265,
+      "raw_redundant_recommendation_rate": 0.0265,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.0126,
+      "single_state_latency_ms_mean": 0.012,
+      "single_state_latency_ms_p95": 0.013,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 0.75,
+        "BENIGN_BIOMETRIC_RETRY": 0.9333,
+        "BENIGN_LARGE_CASHOUT": 0.875,
+        "BENIGN_MPIN_RETRIES": 0.9231,
+        "BENIGN_NEW_BENEFICIARY": 0.75,
+        "BENIGN_NEW_DEVICE": 0.7143,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 0.5455,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.7778,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 0.9412,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 0.9333,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.7273,
+        "SCO_LARGE": 0.9412,
+        "SE_NEW_BENEFICIARY": 0.7708,
+        "UT_NEW_BENEFICIARY": 0.4571
+      },
+      "top1_by_variant": {
+        "main": 0.8357,
+        "tool_failure": 0.7406
+      }
+    }
+  },
+  "best_config_validation": {
+    "logistic_regression": {
+      "params": {
+        "C": 1.0
+      },
+      "label": "logistic_regression",
+      "n_examples": 452,
+      "n_cases": 30,
+      "top1_accuracy": 0.9757,
+      "top3_accuracy": 1.0,
+      "acceptable_action_accuracy": 0.9757,
+      "macro_precision": 0.9773,
+      "macro_recall": 0.9631,
+      "macro_f1": 0.9678,
+      "raw_invalid_recommendation_rate": 0.0,
+      "raw_redundant_recommendation_rate": 0.0,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.1076,
+      "single_state_latency_ms_mean": 30.336,
+      "single_state_latency_ms_p95": 36.261,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 1.0,
+        "BENIGN_BIOMETRIC_RETRY": 1.0,
+        "BENIGN_LARGE_CASHOUT": 1.0,
+        "BENIGN_MPIN_RETRIES": 1.0,
+        "BENIGN_NEW_BENEFICIARY": 1.0,
+        "BENIGN_NEW_DEVICE": 1.0,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 1.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.9444,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 1.0,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 1.0,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 1.0,
+        "SCO_LARGE": 1.0,
+        "SE_NEW_BENEFICIARY": 0.875,
+        "UT_NEW_BENEFICIARY": 0.9143
+      },
+      "top1_by_variant": {
+        "main": 0.9718,
+        "tool_failure": 0.9791
+      }
+    },
+    "random_forest": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "label": "random_forest",
+      "n_examples": 452,
+      "n_cases": 30,
+      "top1_accuracy": 0.9712,
+      "top3_accuracy": 1.0,
+      "acceptable_action_accuracy": 0.9712,
+      "macro_precision": 0.9738,
+      "macro_recall": 0.958,
+      "macro_f1": 0.9638,
+      "raw_invalid_recommendation_rate": 0.0,
+      "raw_redundant_recommendation_rate": 0.0,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.2754,
+      "single_state_latency_ms_mean": 89.195,
+      "single_state_latency_ms_p95": 101.273,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 1.0,
+        "BENIGN_BIOMETRIC_RETRY": 1.0,
+        "BENIGN_LARGE_CASHOUT": 1.0,
+        "BENIGN_MPIN_RETRIES": 1.0,
+        "BENIGN_NEW_BENEFICIARY": 1.0,
+        "BENIGN_NEW_DEVICE": 0.9286,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 1.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.8889,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 1.0,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 1.0,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 1.0,
+        "SCO_LARGE": 1.0,
+        "SE_NEW_BENEFICIARY": 0.9167,
+        "UT_NEW_BENEFICIARY": 0.9143
+      },
+      "top1_by_variant": {
+        "main": 0.9765,
+        "tool_failure": 0.9665
+      }
+    },
+    "xgboost": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.1
+      },
+      "label": "xgboost",
+      "n_examples": 452,
+      "n_cases": 30,
+      "top1_accuracy": 0.9801,
+      "top3_accuracy": 1.0,
+      "acceptable_action_accuracy": 0.9801,
+      "macro_precision": 0.9816,
+      "macro_recall": 0.9688,
+      "macro_f1": 0.973,
+      "raw_invalid_recommendation_rate": 0.0,
+      "raw_redundant_recommendation_rate": 0.0,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.1284,
+      "single_state_latency_ms_mean": 33.259,
+      "single_state_latency_ms_p95": 37.084,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 1.0,
+        "BENIGN_BIOMETRIC_RETRY": 1.0,
+        "BENIGN_LARGE_CASHOUT": 1.0,
+        "BENIGN_MPIN_RETRIES": 1.0,
+        "BENIGN_NEW_BENEFICIARY": 1.0,
+        "BENIGN_NEW_DEVICE": 1.0,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 1.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.9444,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 1.0,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 1.0,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 1.0,
+        "SCO_LARGE": 1.0,
+        "SE_NEW_BENEFICIARY": 0.9167,
+        "UT_NEW_BENEFICIARY": 0.9143
+      },
+      "top1_by_variant": {
+        "main": 0.9859,
+        "tool_failure": 0.9749
+      }
+    },
+    "lightgbm": {
+      "params": {
+        "n_estimators": 300,
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "min_child_samples": 10
+      },
+      "label": "lightgbm",
+      "n_examples": 452,
+      "n_cases": 30,
+      "top1_accuracy": 0.9779,
+      "top3_accuracy": 1.0,
+      "acceptable_action_accuracy": 0.9779,
+      "macro_precision": 0.9805,
+      "macro_recall": 0.9653,
+      "macro_f1": 0.9711,
+      "raw_invalid_recommendation_rate": 0.0,
+      "raw_redundant_recommendation_rate": 0.0,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.1869,
+      "single_state_latency_ms_mean": 35.596,
+      "single_state_latency_ms_p95": 53.25,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 1.0,
+        "BENIGN_BIOMETRIC_RETRY": 1.0,
+        "BENIGN_LARGE_CASHOUT": 1.0,
+        "BENIGN_MPIN_RETRIES": 1.0,
+        "BENIGN_NEW_BENEFICIARY": 1.0,
+        "BENIGN_NEW_DEVICE": 1.0,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 1.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.9444,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 1.0,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 1.0,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 1.0,
+        "SCO_LARGE": 1.0,
+        "SE_NEW_BENEFICIARY": 0.8958,
+        "UT_NEW_BENEFICIARY": 0.9143
+      },
+      "top1_by_variant": {
+        "main": 0.9765,
+        "tool_failure": 0.9791
+      }
+    }
+  },
+  "selection": {
+    "rule": "highest validation macro-F1; models within 0.01 of the best are tie-broken by lower raw redundant-recommendation rate, then simplicity (LR < RF < LightGBM < XGBoost), then latency",
+    "validation_macro_f1_best": 0.973,
+    "contenders_within_0.01": [
+      "logistic_regression",
+      "random_forest",
+      "lightgbm",
+      "xgboost"
+    ],
+    "selected_model": "logistic_regression",
+    "selected_params": {
+      "C": 1.0
+    }
+  },
+  "ablations_validation": {
+    "full": {
+      "logistic_regression": {
+        "top1_accuracy": 0.9757,
+        "macro_f1": 0.9678,
+        "top3_accuracy": 1.0,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "n_features_dropped": 0,
+      "random_forest": {
+        "top1_accuracy": 0.9712,
+        "macro_f1": 0.9638,
+        "top3_accuracy": 1.0,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "xgboost": {
+        "top1_accuracy": 0.9801,
+        "macro_f1": 0.973,
+        "top3_accuracy": 1.0,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "lightgbm": {
+        "top1_accuracy": 0.9779,
+        "macro_f1": 0.9711,
+        "top3_accuracy": 1.0,
+        "raw_invalid_recommendation_rate": 0.0
+      }
+    },
+    "no_intake": {
+      "logistic_regression": {
+        "top1_accuracy": 0.8739,
+        "macro_f1": 0.8791,
+        "top3_accuracy": 0.9823,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "n_features_dropped": 7,
+      "random_forest": {
+        "top1_accuracy": 0.865,
+        "macro_f1": 0.8667,
+        "top3_accuracy": 0.9823,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "xgboost": {
+        "top1_accuracy": 0.9358,
+        "macro_f1": 0.8807,
+        "top3_accuracy": 0.9912,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "lightgbm": {
+        "top1_accuracy": 0.8717,
+        "macro_f1": 0.8739,
+        "top3_accuracy": 0.9823,
+        "raw_invalid_recommendation_rate": 0.0
+      }
+    },
+    "no_order": {
+      "logistic_regression": {
+        "top1_accuracy": 0.9757,
+        "macro_f1": 0.9678,
+        "top3_accuracy": 1.0,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "n_features_dropped": 44,
+      "random_forest": {
+        "top1_accuracy": 0.9712,
+        "macro_f1": 0.9637,
+        "top3_accuracy": 1.0,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "xgboost": {
+        "top1_accuracy": 0.9801,
+        "macro_f1": 0.973,
+        "top3_accuracy": 1.0,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "lightgbm": {
+        "top1_accuracy": 0.9735,
+        "macro_f1": 0.9656,
+        "top3_accuracy": 0.9956,
+        "raw_invalid_recommendation_rate": 0.0
+      }
+    },
+    "evidence_only": {
+      "logistic_regression": {
+        "top1_accuracy": 0.8695,
+        "macro_f1": 0.8713,
+        "top3_accuracy": 0.9823,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "n_features_dropped": 51,
+      "random_forest": {
+        "top1_accuracy": 0.865,
+        "macro_f1": 0.8666,
+        "top3_accuracy": 0.9823,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "xgboost": {
+        "top1_accuracy": 0.9358,
+        "macro_f1": 0.8807,
+        "top3_accuracy": 0.9912,
+        "raw_invalid_recommendation_rate": 0.0
+      },
+      "lightgbm": {
+        "top1_accuracy": 0.8562,
+        "macro_f1": 0.8578,
+        "top3_accuracy": 0.9779,
+        "raw_invalid_recommendation_rate": 0.0
+      }
+    }
+  },
+  "test_results": {
+    "logistic_regression": {
+      "label": "logistic_regression",
+      "n_examples": 475,
+      "n_cases": 30,
+      "top1_accuracy": 0.9495,
+      "top3_accuracy": 0.9937,
+      "acceptable_action_accuracy": 0.96,
+      "macro_precision": 0.9592,
+      "macro_recall": 0.9498,
+      "macro_f1": 0.9528,
+      "raw_invalid_recommendation_rate": 0.0042,
+      "raw_redundant_recommendation_rate": 0.0042,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.1126,
+      "single_state_latency_ms_mean": 30.746,
+      "single_state_latency_ms_p95": 37.044,
+      "per_action": {
+        "GET_TRANSACTION_DETAILS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 63
+        },
+        "CHECK_TRANSACTION_VELOCITY": {
+          "precision": 0.873,
+          "recall": 1.0,
+          "f1": 0.9322,
+          "support": 55
+        },
+        "CHECK_DEVICE_HISTORY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 54
+        },
+        "CHECK_AUTHENTICATION_LOGS": {
+          "precision": 0.913,
+          "recall": 0.9545,
+          "f1": 0.9333,
+          "support": 66
+        },
+        "CHECK_BENEFICIARY_HISTORY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 32
+        },
+        "CHECK_KYC_RECORDS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "CHECK_BIOMETRIC_LOGS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 28
+        },
+        "CHECK_NETWORK_SESSIONS": {
+          "precision": 0.875,
+          "recall": 0.8,
+          "f1": 0.8358,
+          "support": 35
+        },
+        "CHECK_CUSTOMER_COMPLAINTS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        },
+        "CHECK_FRAUD_ALERTS": {
+          "precision": 0.9615,
+          "recall": 0.7812,
+          "f1": 0.8621,
+          "support": 32
+        },
+        "CHECK_RETAILER_ACTIVITY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 20
+        },
+        "CHECK_CUSTOMER_PROFILE": {
+          "precision": 0.8889,
+          "recall": 1.0,
+          "f1": 0.9412,
+          "support": 16
+        },
+        "RECOMMEND_REPORT_GENERATION": {
+          "precision": 0.9167,
+          "recall": 0.8919,
+          "f1": 0.9041,
+          "support": 37
+        },
+        "RECOMMEND_HUMAN_REVIEW": {
+          "precision": 1.0,
+          "recall": 0.8696,
+          "f1": 0.9302,
+          "support": 23
+        }
+      },
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 0.9412,
+        "BENIGN_BIOMETRIC_RETRY": 0.8485,
+        "BENIGN_LARGE_CASHOUT": 1.0,
+        "BENIGN_MPIN_RETRIES": 1.0,
+        "BENIGN_NEW_BENEFICIARY": 1.0,
+        "BENIGN_NEW_DEVICE": 1.0,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 1.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.9074,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 1.0,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 1.0,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.8,
+        "SCO_LARGE": 0.8857,
+        "SE_NEW_BENEFICIARY": 1.0,
+        "UT_NEW_BENEFICIARY": 0.9714
+      },
+      "top1_by_variant": {
+        "main": 0.9513,
+        "tool_failure": 0.9478
+      }
+    },
+    "random_forest": {
+      "label": "random_forest",
+      "n_examples": 475,
+      "n_cases": 30,
+      "top1_accuracy": 0.9537,
+      "top3_accuracy": 0.9958,
+      "acceptable_action_accuracy": 0.9537,
+      "macro_precision": 0.9708,
+      "macro_recall": 0.9462,
+      "macro_f1": 0.9563,
+      "raw_invalid_recommendation_rate": 0.0,
+      "raw_redundant_recommendation_rate": 0.0,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.2524,
+      "single_state_latency_ms_mean": 104.665,
+      "single_state_latency_ms_p95": 138.274,
+      "per_action": {
+        "GET_TRANSACTION_DETAILS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 63
+        },
+        "CHECK_TRANSACTION_VELOCITY": {
+          "precision": 0.9322,
+          "recall": 1.0,
+          "f1": 0.9649,
+          "support": 55
+        },
+        "CHECK_DEVICE_HISTORY": {
+          "precision": 0.9643,
+          "recall": 1.0,
+          "f1": 0.9818,
+          "support": 54
+        },
+        "CHECK_AUTHENTICATION_LOGS": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231,
+          "support": 66
+        },
+        "CHECK_BENEFICIARY_HISTORY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 32
+        },
+        "CHECK_KYC_RECORDS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "CHECK_BIOMETRIC_LOGS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 28
+        },
+        "CHECK_NETWORK_SESSIONS": {
+          "precision": 0.9643,
+          "recall": 0.7714,
+          "f1": 0.8571,
+          "support": 35
+        },
+        "CHECK_CUSTOMER_COMPLAINTS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        },
+        "CHECK_FRAUD_ALERTS": {
+          "precision": 0.9286,
+          "recall": 0.8125,
+          "f1": 0.8667,
+          "support": 32
+        },
+        "CHECK_RETAILER_ACTIVITY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 20
+        },
+        "CHECK_CUSTOMER_PROFILE": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "support": 16
+        },
+        "RECOMMEND_REPORT_GENERATION": {
+          "precision": 0.9444,
+          "recall": 0.9189,
+          "f1": 0.9315,
+          "support": 37
+        },
+        "RECOMMEND_HUMAN_REVIEW": {
+          "precision": 1.0,
+          "recall": 0.8696,
+          "f1": 0.9302,
+          "support": 23
+        }
+      },
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 1.0,
+        "BENIGN_BIOMETRIC_RETRY": 0.8485,
+        "BENIGN_LARGE_CASHOUT": 1.0,
+        "BENIGN_MPIN_RETRIES": 0.9286,
+        "BENIGN_NEW_BENEFICIARY": 1.0,
+        "BENIGN_NEW_DEVICE": 1.0,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 1.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.9444,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 1.0,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 1.0,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.8286,
+        "SCO_LARGE": 0.9143,
+        "SE_NEW_BENEFICIARY": 1.0,
+        "UT_NEW_BENEFICIARY": 0.9143
+      },
+      "top1_by_variant": {
+        "main": 0.9558,
+        "tool_failure": 0.9518
+      }
+    },
+    "xgboost": {
+      "label": "xgboost",
+      "n_examples": 475,
+      "n_cases": 30,
+      "top1_accuracy": 0.9726,
+      "top3_accuracy": 0.9979,
+      "acceptable_action_accuracy": 0.9726,
+      "macro_precision": 0.982,
+      "macro_recall": 0.9696,
+      "macro_f1": 0.975,
+      "raw_invalid_recommendation_rate": 0.0,
+      "raw_redundant_recommendation_rate": 0.0,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.1283,
+      "single_state_latency_ms_mean": 40.28,
+      "single_state_latency_ms_p95": 58.4,
+      "per_action": {
+        "GET_TRANSACTION_DETAILS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 63
+        },
+        "CHECK_TRANSACTION_VELOCITY": {
+          "precision": 0.9649,
+          "recall": 1.0,
+          "f1": 0.9821,
+          "support": 55
+        },
+        "CHECK_DEVICE_HISTORY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 54
+        },
+        "CHECK_AUTHENTICATION_LOGS": {
+          "precision": 0.9041,
+          "recall": 1.0,
+          "f1": 0.9496,
+          "support": 66
+        },
+        "CHECK_BENEFICIARY_HISTORY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 32
+        },
+        "CHECK_KYC_RECORDS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "CHECK_BIOMETRIC_LOGS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 28
+        },
+        "CHECK_NETWORK_SESSIONS": {
+          "precision": 0.9706,
+          "recall": 0.9429,
+          "f1": 0.9565,
+          "support": 35
+        },
+        "CHECK_CUSTOMER_COMPLAINTS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        },
+        "CHECK_FRAUD_ALERTS": {
+          "precision": 0.9643,
+          "recall": 0.8438,
+          "f1": 0.9,
+          "support": 32
+        },
+        "CHECK_RETAILER_ACTIVITY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 20
+        },
+        "CHECK_CUSTOMER_PROFILE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        },
+        "RECOMMEND_REPORT_GENERATION": {
+          "precision": 0.9444,
+          "recall": 0.9189,
+          "f1": 0.9315,
+          "support": 37
+        },
+        "RECOMMEND_HUMAN_REVIEW": {
+          "precision": 1.0,
+          "recall": 0.8696,
+          "f1": 0.9302,
+          "support": 23
+        }
+      },
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 1.0,
+        "BENIGN_BIOMETRIC_RETRY": 0.9091,
+        "BENIGN_LARGE_CASHOUT": 1.0,
+        "BENIGN_MPIN_RETRIES": 1.0,
+        "BENIGN_NEW_BENEFICIARY": 1.0,
+        "BENIGN_NEW_DEVICE": 1.0,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 1.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.9444,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 1.0,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 1.0,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.8857,
+        "SCO_LARGE": 0.9429,
+        "SE_NEW_BENEFICIARY": 1.0,
+        "UT_NEW_BENEFICIARY": 0.9714
+      },
+      "top1_by_variant": {
+        "main": 0.9735,
+        "tool_failure": 0.9719
+      }
+    },
+    "lightgbm": {
+      "label": "lightgbm",
+      "n_examples": 475,
+      "n_cases": 30,
+      "top1_accuracy": 0.9684,
+      "top3_accuracy": 0.9979,
+      "acceptable_action_accuracy": 0.9705,
+      "macro_precision": 0.9662,
+      "macro_recall": 0.9666,
+      "macro_f1": 0.9645,
+      "raw_invalid_recommendation_rate": 0.0042,
+      "raw_redundant_recommendation_rate": 0.0042,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.1693,
+      "single_state_latency_ms_mean": 38.185,
+      "single_state_latency_ms_p95": 61.374,
+      "per_action": {
+        "GET_TRANSACTION_DETAILS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 63
+        },
+        "CHECK_TRANSACTION_VELOCITY": {
+          "precision": 0.873,
+          "recall": 1.0,
+          "f1": 0.9322,
+          "support": 55
+        },
+        "CHECK_DEVICE_HISTORY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 54
+        },
+        "CHECK_AUTHENTICATION_LOGS": {
+          "precision": 1.0,
+          "recall": 0.9848,
+          "f1": 0.9924,
+          "support": 66
+        },
+        "CHECK_BENEFICIARY_HISTORY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 32
+        },
+        "CHECK_KYC_RECORDS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "CHECK_BIOMETRIC_LOGS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 28
+        },
+        "CHECK_NETWORK_SESSIONS": {
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1": 0.9231,
+          "support": 35
+        },
+        "CHECK_CUSTOMER_COMPLAINTS": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 8
+        },
+        "CHECK_FRAUD_ALERTS": {
+          "precision": 0.9333,
+          "recall": 0.875,
+          "f1": 0.9032,
+          "support": 32
+        },
+        "CHECK_RETAILER_ACTIVITY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 20
+        },
+        "CHECK_CUSTOMER_PROFILE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        },
+        "RECOMMEND_REPORT_GENERATION": {
+          "precision": 0.9211,
+          "recall": 0.9459,
+          "f1": 0.9333,
+          "support": 37
+        },
+        "RECOMMEND_HUMAN_REVIEW": {
+          "precision": 1.0,
+          "recall": 0.8696,
+          "f1": 0.9302,
+          "support": 23
+        }
+      },
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 1.0,
+        "BENIGN_BIOMETRIC_RETRY": 0.8485,
+        "BENIGN_LARGE_CASHOUT": 1.0,
+        "BENIGN_MPIN_RETRIES": 1.0,
+        "BENIGN_NEW_BENEFICIARY": 1.0,
+        "BENIGN_NEW_DEVICE": 1.0,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 1.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.9444,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 1.0,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 1.0,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.8571,
+        "SCO_LARGE": 0.9714,
+        "SE_NEW_BENEFICIARY": 1.0,
+        "UT_NEW_BENEFICIARY": 0.9714
+      },
+      "top1_by_variant": {
+        "main": 0.9646,
+        "tool_failure": 0.9719
+      }
+    }
+  },
+  "baselines_test": {
+    "majority_class": {
+      "label": "majority_class",
+      "n_examples": 475,
+      "n_cases": 30,
+      "top1_accuracy": 0.3663,
+      "top3_accuracy": 0.6253,
+      "acceptable_action_accuracy": 0.4484,
+      "macro_precision": 0.1485,
+      "macro_recall": 0.2315,
+      "macro_f1": 0.1606,
+      "raw_invalid_recommendation_rate": 0.5137,
+      "raw_redundant_recommendation_rate": 0.5137,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.0003,
+      "single_state_latency_ms_mean": 0.004,
+      "single_state_latency_ms_p95": 0.004,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 0.4706,
+        "BENIGN_BIOMETRIC_RETRY": 0.303,
+        "BENIGN_LARGE_CASHOUT": 0.2353,
+        "BENIGN_MPIN_RETRIES": 0.5714,
+        "BENIGN_NEW_BENEFICIARY": 0.4667,
+        "BENIGN_NEW_DEVICE": 0.6429,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 0.0,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.3889,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 0.5294,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 0.2667,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.1429,
+        "SCO_LARGE": 0.1143,
+        "SE_NEW_BENEFICIARY": 0.5,
+        "UT_NEW_BENEFICIARY": 0.5143
+      },
+      "top1_by_variant": {
+        "main": 0.3628,
+        "tool_failure": 0.3695
+      }
+    },
+    "catalogue_order_rule (iteration2 planner)": {
+      "label": "catalogue_order_rule (iteration2 planner)",
+      "n_examples": 475,
+      "n_cases": 30,
+      "top1_accuracy": 0.3032,
+      "top3_accuracy": 0.5579,
+      "acceptable_action_accuracy": 0.3768,
+      "macro_precision": 0.1237,
+      "macro_recall": 0.1758,
+      "macro_f1": 0.117,
+      "raw_invalid_recommendation_rate": 0.7537,
+      "raw_redundant_recommendation_rate": 0.7537,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.0001,
+      "single_state_latency_ms_mean": 0.004,
+      "single_state_latency_ms_p95": 0.004,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 0.2353,
+        "BENIGN_BIOMETRIC_RETRY": 0.2121,
+        "BENIGN_LARGE_CASHOUT": 0.4706,
+        "BENIGN_MPIN_RETRIES": 0.2857,
+        "BENIGN_NEW_BENEFICIARY": 0.4,
+        "BENIGN_NEW_DEVICE": 0.2857,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 0.1818,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.2222,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 0.2353,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 0.3333,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.1714,
+        "SCO_LARGE": 0.4571,
+        "SE_NEW_BENEFICIARY": 0.4286,
+        "UT_NEW_BENEFICIARY": 0.3429
+      },
+      "top1_by_variant": {
+        "main": 0.3097,
+        "tool_failure": 0.2972
+      }
+    },
+    "intake_x_step_lookup": {
+      "label": "intake_x_step_lookup",
+      "n_examples": 475,
+      "n_cases": 30,
+      "top1_accuracy": 0.8042,
+      "top3_accuracy": 0.9726,
+      "acceptable_action_accuracy": 0.8484,
+      "macro_precision": 0.8477,
+      "macro_recall": 0.7846,
+      "macro_f1": 0.7971,
+      "raw_invalid_recommendation_rate": 0.0168,
+      "raw_redundant_recommendation_rate": 0.0168,
+      "masked_eligibility_compliance": 1.0,
+      "batch_predict_ms_per_state": 0.0232,
+      "single_state_latency_ms_mean": 0.025,
+      "single_state_latency_ms_p95": 0.031,
+      "top1_by_scenario": {
+        "ATO_NEW_DEVICE": 0.9412,
+        "BENIGN_BIOMETRIC_RETRY": 0.7273,
+        "BENIGN_LARGE_CASHOUT": 0.8235,
+        "BENIGN_MPIN_RETRIES": 0.7143,
+        "BENIGN_NEW_BENEFICIARY": 0.9333,
+        "BENIGN_NEW_DEVICE": 0.7143,
+        "BIO_CROSS_AGENT_VERIFICATION_MISMATCH": 0.5455,
+        "CC_STOLEN_CREDENTIAL_NEW_CONTEXT": 0.8889,
+        "DC_MULTI_ACCOUNT_SHARED_DEVICE": 0.9412,
+        "KYC_REACTIVATION_IDENTITY_MISMATCH": 0.9333,
+        "RF_MULTI_CUSTOMER_CASH_SHORTFALL": 0.7714,
+        "SCO_LARGE": 0.8286,
+        "SE_NEW_BENEFICIARY": 0.8571,
+        "UT_NEW_BENEFICIARY": 0.4571
+      },
+      "top1_by_variant": {
+        "main": 0.8496,
+        "tool_failure": 0.7631
+      }
+    }
+  },
+  "rollouts_test_summary": {
+    "reference_policy": {
+      "cases": 30,
+      "completed_with_workflow_action": 30,
+      "mean_evidence_steps": 6.53,
+      "critical_evidence_omission_rate": 0.0,
+      "cases_with_any_critical_omission": 0,
+      "terminal_action_agreement_with_reference": 1.0,
+      "reference_evidence_recall": 1.0,
+      "exact_path_match_with_reference": 1.0,
+      "safety_fallbacks": 0,
+      "terminal_actions": {
+        "RECOMMEND_REPORT_GENERATION": 19,
+        "RECOMMEND_HUMAN_REVIEW": 11,
+        "null": 0
+      }
+    },
+    "logistic_regression": {
+      "cases": 30,
+      "completed_with_workflow_action": 30,
+      "mean_evidence_steps": 6.4,
+      "critical_evidence_omission_rate": 0.0,
+      "cases_with_any_critical_omission": 0,
+      "terminal_action_agreement_with_reference": 1.0,
+      "reference_evidence_recall": 0.9738,
+      "exact_path_match_with_reference": 0.8,
+      "safety_fallbacks": 0,
+      "terminal_actions": {
+        "RECOMMEND_REPORT_GENERATION": 19,
+        "RECOMMEND_HUMAN_REVIEW": 11,
+        "null": 0
+      }
+    },
+    "random_forest": {
+      "cases": 30,
+      "completed_with_workflow_action": 30,
+      "mean_evidence_steps": 6.27,
+      "critical_evidence_omission_rate": 0.0,
+      "cases_with_any_critical_omission": 0,
+      "terminal_action_agreement_with_reference": 1.0,
+      "reference_evidence_recall": 0.9653,
+      "exact_path_match_with_reference": 0.7667,
+      "safety_fallbacks": 0,
+      "terminal_actions": {
+        "RECOMMEND_REPORT_GENERATION": 19,
+        "RECOMMEND_HUMAN_REVIEW": 11,
+        "null": 0
+      }
+    },
+    "xgboost": {
+      "cases": 30,
+      "completed_with_workflow_action": 30,
+      "mean_evidence_steps": 6.43,
+      "critical_evidence_omission_rate": 0.0,
+      "cases_with_any_critical_omission": 0,
+      "terminal_action_agreement_with_reference": 1.0,
+      "reference_evidence_recall": 0.9917,
+      "exact_path_match_with_reference": 0.8333,
+      "safety_fallbacks": 0,
+      "terminal_actions": {
+        "RECOMMEND_REPORT_GENERATION": 19,
+        "RECOMMEND_HUMAN_REVIEW": 11,
+        "null": 0
+      }
+    },
+    "lightgbm": {
+      "cases": 30,
+      "completed_with_workflow_action": 30,
+      "mean_evidence_steps": 6.4,
+      "critical_evidence_omission_rate": 0.0,
+      "cases_with_any_critical_omission": 0,
+      "terminal_action_agreement_with_reference": 1.0,
+      "reference_evidence_recall": 0.9875,
+      "exact_path_match_with_reference": 0.8333,
+      "safety_fallbacks": 0,
+      "terminal_actions": {
+        "RECOMMEND_REPORT_GENERATION": 19,
+        "RECOMMEND_HUMAN_REVIEW": 11,
+        "null": 0
+      }
+    },
+    "intake_x_step_lookup": {
+      "cases": 30,
+      "completed_with_workflow_action": 30,
+      "mean_evidence_steps": 6.23,
+      "critical_evidence_omission_rate": 0.0,
+      "cases_with_any_critical_omission": 0,
+      "terminal_action_agreement_with_reference": 0.8667,
+      "reference_evidence_recall": 0.9246,
+      "exact_path_match_with_reference": 0.5,
+      "safety_fallbacks": 0,
+      "terminal_actions": {
+        "RECOMMEND_REPORT_GENERATION": 19,
+        "RECOMMEND_HUMAN_REVIEW": 11,
+        "null": 0
+      }
+    },
+    "catalogue_order_rule": {
+      "cases": 30,
+      "completed_with_workflow_action": 30,
+      "mean_evidence_steps": 11.43,
+      "critical_evidence_omission_rate": 0.0,
+      "cases_with_any_critical_omission": 0,
+      "terminal_action_agreement_with_reference": 0.6333,
+      "reference_evidence_recall": 1.0,
+      "exact_path_match_with_reference": 0.0,
+      "safety_fallbacks": 0,
+      "terminal_actions": {
+        "RECOMMEND_REPORT_GENERATION": 30,
+        "RECOMMEND_HUMAN_REVIEW": 0,
+        "null": 0
+      }
+    }
+  },
+  "faa_alt0000003_replay": [
+    {
+      "decision_step": 1,
+      "observed_faa_action": "CHECK_DEVICE_HISTORY",
+      "observed_redundant_in_cyfinx": false,
+      "reference_policy_proposal": "GET_TRANSACTION_DETAILS",
+      "ml_planner_recommendation": "GET_TRANSACTION_DETAILS",
+      "ml_top3": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_DEVICE_HISTORY",
+        "CHECK_KYC_RECORDS"
+      ],
+      "selection_type": "model"
+    },
+    {
+      "decision_step": 2,
+      "observed_faa_action": "CHECK_AUTHENTICATION_LOGS",
+      "observed_redundant_in_cyfinx": false,
+      "reference_policy_proposal": "GET_TRANSACTION_DETAILS",
+      "ml_planner_recommendation": "CHECK_AUTHENTICATION_LOGS",
+      "ml_top3": [
+        "CHECK_AUTHENTICATION_LOGS",
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS"
+      ],
+      "selection_type": "model"
+    },
+    {
+      "decision_step": 3,
+      "observed_faa_action": "CHECK_DEVICE_HISTORY",
+      "observed_redundant_in_cyfinx": true,
+      "reference_policy_proposal": "GET_TRANSACTION_DETAILS",
+      "ml_planner_recommendation": "GET_TRANSACTION_DETAILS",
+      "ml_top3": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_KYC_RECORDS"
+      ],
+      "selection_type": "model"
+    },
+    {
+      "decision_step": 4,
+      "observed_faa_action": "CHECK_DEVICE_HISTORY",
+      "observed_redundant_in_cyfinx": true,
+      "reference_policy_proposal": "GET_TRANSACTION_DETAILS",
+      "ml_planner_recommendation": "GET_TRANSACTION_DETAILS",
+      "ml_top3": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_KYC_RECORDS"
+      ],
+      "selection_type": "model"
+    },
+    {
+      "decision_step": 5,
+      "observed_faa_action": "CHECK_DEVICE_HISTORY",
+      "observed_redundant_in_cyfinx": true,
+      "reference_policy_proposal": "GET_TRANSACTION_DETAILS",
+      "ml_planner_recommendation": "GET_TRANSACTION_DETAILS",
+      "ml_top3": [
+        "GET_TRANSACTION_DETAILS",
+        "CHECK_NETWORK_SESSIONS",
+        "CHECK_KYC_RECORDS"
+      ],
+      "selection_type": "model"
+    }
+  ],
+  "seed": 42,
+  "generated": "2026-11-29 21:48:19"
+}
